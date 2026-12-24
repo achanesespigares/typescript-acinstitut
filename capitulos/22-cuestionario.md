@@ -72,7 +72,7 @@ Este es el cuestionario **de verdad**, con sus reglas. Juega, y mira por dónde 
 
 Cuando llegues al final, pulsa una de las acciones de abajo. La página vuelve a ese momento.
 
-Eso no lo hemos programado: **sale gratis**. Como `siguiente` nunca cambia un estado, los anteriores siguen enteros. Es la foto del capítulo 3, y no la cuerda.
+Eso no lo hemos programado: **sale gratis**. Como `siguiente` nunca cambia un estado, los anteriores siguen enteros. Es la **copia** del capítulo 3, y no otro nombre para la misma ficha.
 
 ### 4 · Las cartas
 

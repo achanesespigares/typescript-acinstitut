@@ -74,14 +74,14 @@ Al ejecutar `node graba.ts`, escribe `grabacion.json`. Empieza así:
 
 ```typescript
 const notas: number[] = [];
-const cuerdas: number[][] = [];
+const mismas: number[][] = [];
 const fotos: string[] = [];
 for (const n of [7, 9]) {
   notas.push(n);
-  cuerdas.push(notas);
+  mismas.push(notas);
   fotos.push(JSON.stringify(notas));
 }
-console.log(cuerdas);
+console.log(mismas);
 console.log(fotos);
 ```
 
@@ -90,7 +90,7 @@ console.log(fotos);
 [ '[7]', '[7,9]' ]
 ```
 
-La primera grabación está **mal**: todos los pasos enseñan el final. Son dos cuerdas a la misma lista, como en el capítulo 3. Un texto es una foto, y ya no cambia.
+La primera grabación está **mal**: todos los pasos enseñan el final. Hemos guardado dos veces **la misma** lista, y ha seguido creciendo. Es lo del capítulo 3: dos nombres para la misma ficha. Un texto es una foto, y ya no cambia.
 
 ### 4 · Pasar las hojas
 

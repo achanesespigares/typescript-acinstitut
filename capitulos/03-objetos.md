@@ -145,6 +145,8 @@ Con objetos y listas, `=` no copia. Es el origen de muchos fallos raros, y aquí
 
 `{ ...ana }` copia **solo el primer nivel**. Si dentro hubiera otra lista, esa se seguiría compartiendo.
 
+Y cuando a una ficha ya no le queda ningún nombre, JavaScript la tira él solo. No tienes que devolver la memoria: de eso se encarga el **recolector**.
+
 ### 6 · Parejas
 
 A veces quieres un número fijo de cosas, cada una de un tipo. Se llama **tupla**:
