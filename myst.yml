@@ -38,6 +38,12 @@ project:
         - file: capitulos/11-derivados.md
         - file: capitulos/12-condicionales.md
         - file: capitulos/13-mapeados.md
+    - title: Parte IV · Cuando ya corre
+      children:
+        - file: capitulos/14-borrar.md
+        - file: capitulos/15-frontera.md
+        - file: capitulos/16-esperar.md
+        - file: capitulos/17-bucle.md
 site:
   template: book-theme
   # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.

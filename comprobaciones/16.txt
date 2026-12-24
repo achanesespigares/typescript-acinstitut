@@ -1,0 +1,5 @@
+9
+Falló
+1: 500 300
+4: Hay clase | No hay clase
+5: 9 Ha tardado demasiado

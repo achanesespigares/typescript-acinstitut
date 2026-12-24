@@ -1,0 +1,1 @@
+{"programa":"14-borrar-2.ts","node":"v22.24.0","antes":"const texto = '{ \"nombre\": \"Ana\", \"nota\": \"9\" }';\nconst ana = JSON.parse(texto) as { nombre: string; nota?: number };\nconst nota: number = ana.nota!;\nconsole.log(nota + 1);","borrado":[[80,116],[128,136],[147,148]],"escribe":["91"]}

@@ -7,7 +7,7 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-javascript", "02-variables", "03-objetos", "04-funciones"]), ("El tipo se estrecha", ["05-uniones", "06-estrechar", "07-etiqueta", "08-faltar", "09-unknown"]), ("Tipos que se calculan", ["10-genericos", "11-derivados", "12-condicionales", "13-mapeados"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-javascript", "02-variables", "03-objetos", "04-funciones"]), ("El tipo se estrecha", ["05-uniones", "06-estrechar", "07-etiqueta", "08-faltar", "09-unknown"]), ("Tipos que se calculan", ["10-genericos", "11-derivados", "12-condicionales", "13-mapeados"]), ("Cuando ya corre", ["14-borrar", "15-frontera", "16-esperar", "17-bucle"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def bloques(lineas):
     """Convierte las directivas de MyST que usa el libro; el resto es Markdown."""
@@ -93,8 +93,8 @@ li{{margin:.35em 0}}footer{{display:flex;justify-content:space-between;gap:20px;
 <header>{logo}<strong>TypeScript</strong><span class="pil">Primeros capítulos</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
-import sabe from "./widgets/sabe.mjs"; import maquina from "./widgets/maquina.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
-const W = {{ sabe, maquina, rutas, hilo }};
+import sabe from "./widgets/sabe.mjs"; import maquina from "./widgets/maquina.mjs"; import borra from "./widgets/borra.mjs"; import turnos from "./widgets/turnos.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
+const W = {{ sabe, maquina, borra, turnos, rutas, hilo }};
 const N = document.querySelector("nav"), B = document.querySelector("header button");
 function ve() {{
   const id = decodeURIComponent(location.hash.slice(1)) || "inicio", a = document.getElementById(id) || document.getElementById("inicio");
