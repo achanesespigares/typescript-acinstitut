@@ -1,0 +1,7 @@
+puesto de Ana: 0 no escribe
+1: true false
+2: 6 7 6 6
+3: 7 undefined
+4: 4 true
+4: 1 false
+5: 10 10

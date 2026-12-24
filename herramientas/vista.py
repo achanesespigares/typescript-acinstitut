@@ -7,7 +7,7 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-javascript", "02-variables", "03-objetos", "04-funciones"]), ("El tipo se estrecha", ["06-estrechar"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-javascript", "02-variables", "03-objetos", "04-funciones"]), ("El tipo se estrecha", ["05-uniones", "06-estrechar", "07-etiqueta", "08-faltar", "09-unknown"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def bloques(lineas):
     """Convierte las directivas de MyST que usa el libro; el resto es Markdown."""

@@ -2,7 +2,7 @@
 
 Libro de TypeScript de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo») y publicación en GitHub Pages, en <https://typescript.antonychanes.com>.
 
-Está creciendo: parte I y capítulo 6. Hecho con **TypeScript 7.1** y **Node 22**.
+Está creciendo: partes I y II. Hecho con **TypeScript 7.1** y **Node 22**.
 
 ```
 capitulos/                un fichero por capítulo

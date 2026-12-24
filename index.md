@@ -10,7 +10,7 @@ TypeScript lee tu programa antes que nadie, y en cada línea sabe algo de cada d
 ```
 
 :::{note} Un libro que está creciendo
-Ya se puede leer la primera parte, y el capítulo 6. Serán 24 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
+Ya se pueden leer las dos primeras partes. Serán 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -24,4 +24,8 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte II · El tipo se estrecha**
 
+5. [Uniones](capitulos/05-uniones.md)
 6. [Estrechar un tipo](capitulos/06-estrechar.md)
+7. [Uniones con etiqueta](capitulos/07-etiqueta.md)
+8. [Lo que puede faltar](capitulos/08-faltar.md)
+9. [unknown y never](capitulos/09-unknown.md) (A fondo)

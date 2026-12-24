@@ -1,0 +1,7 @@
+1: Hola, quien seas | Hola, Ana | Hola, quien seas
+2: 0 50 [] Anónimo
+3: 5 0 nada false
+|| cambia: repuesto repuesto repuesto repuesto repuesto
+?? cambia: [ 'repuesto', 'repuesto', 0, '', false ]
+4: sin correo | sin correo | a@b.c
+5: SIN TUTOR

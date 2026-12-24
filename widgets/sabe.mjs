@@ -7,7 +7,8 @@
 //             "traduce":"lo que quiere decir el error",                   si no compila
 //             "variables":["caja.dulce"],"empieza":"corre",               opcionales: qué variables enseñar y en qué modo se abre
 //             "todo":true,                                                enseñar también las líneas donde aún no hay variables, y el final (nota "0")
-//             "conError":true}                                            dejar ejecutar un programa que no compila
+//             "conError":true,                                            dejar ejecutar un programa que no compila
+//             "alFinal":true                                              leer el programa entero antes de enseñar el error
 const ESTILOS = `
 .sb{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111; --azul:#2B4C8C;
   --titulo:"Montserrat","Helvetica Neue",Arial,sans-serif; --texto:"Arimo","Liberation Sans",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -38,14 +39,16 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const md = t => String(t).split("`").map((s, i) => i % 2 ? "<code>" + esc(s).replace(/\*/g, "&#42;") + "</code>" : esc(s)).join("").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const lista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs.at(-1);
 const CLASE = o => /\[\]$|^Array</.test(o) ? "lista" : /^"/.test(o) ? "string" : /^-?\d/.test(o) ? "number" : /^\{/.test(o) ? "object" : o;   // qué ficha le toca a un valor
-const LLAMA = { string: "un texto", number: "un número", lista: "una lista", boolean: "sí o no", object: "un objeto" };
+// ¿Es esta la ficha de lo que hay? Un literal ("M"), el que vale lo mismo; un objeto con etiqueta, el que se llama como ella; lo demás, por su clase
+const TOCA = (o, h) => /^("|-?\d)/.test(o) ? h.valor === o : h.etiqueta ? o.toLowerCase() === h.etiqueta : h.clase === "object" && /^[A-Z]/.test(o) ? true : CLASE(o) === h.clase;
+const LLAMA = { error: "un error", string: "un texto", number: "un número", lista: "una lista", boolean: "sí o no", object: "un objeto" };
 const MEMO = new Map(), DATOS = new Map();
 
 function monta(D, C, el, clave) {
   const quiere = v => !C.variables || C.variables.includes(v.nombre);
   // Los pasos de cada modo
   const lee = D.lectura.filter(s => C.todo ? s.linea || s.vars.some(quiere) : s.linea && s.vars.some(quiere)).map(s => ({ linea: s.linea, vars: s.vars.filter(quiere) })), roto = D.errores[0];
-  if (roto) { const hasta = lee.findIndex(s => s.linea === roto.linea); lee.splice(hasta + 1); lee.push({ linea: roto.linea, roto: true, vars: hasta < 0 ? [] : lee[hasta].vars }); }
+  if (roto) { const hasta = lee.findIndex(s => s.linea === roto.linea); if (!C.alFinal) lee.splice(hasta + 1); lee.push({ linea: roto.linea, roto: true, vars: C.alFinal ? lee.at(-1).vars : hasta < 0 ? [] : lee[hasta].vars }); }
   const corre = []; let sal = [];
   let ultimo = [];
   for (const e of roto && !C.conError ? [] : D.ejecucion) { if (e.linea === 0) ultimo = Object.entries(e.vars).map(([nombre, x]) => ({ nombre, ...x })).filter(quiere); else if (e.linea) corre.push({ linea: e.linea, vars: Object.entries(e.vars).map(([nombre, x]) => ({ nombre, ...x })).filter(quiere), sal: [...sal] }); else { sal = [...sal, e]; if (corre.length) corre.at(-1).luego = sal; } }
@@ -64,7 +67,7 @@ function monta(D, C, el, clave) {
 
   function nota(s) {
     if (s.roto) return "Aquí se para. El programa **no compila**.";
-    if (s.fin) return s.sal.some(x => x.error) ? "El programa se ha parado a la mitad. Y el compilador no había avisado." : (C.corre || {})[0] || "Se acabó el programa.";
+    if (s.fin) return s.sal.some(x => x.error) ? (roto ? "El programa se ha parado a la mitad. El compilador ya lo había dicho." : "El programa se ha parado a la mitad. Y el compilador no había avisado.") : (C.corre || {})[0] || "Se acabó el programa.";
     if (!s.linea) return (C.notas || {})[0] || "El compilador ha llegado al final sin una queja.";
     const veces = pasos().slice(0, k).filter(x => x.linea === s.linea).length, n = (m === "lee" ? C.notas : C.corre) || {}, t = n[s.linea];
     if (t) return Array.isArray(t) ? t[Math.min(veces, t.length - 1)] : t;
@@ -89,7 +92,7 @@ function monta(D, C, el, clave) {
   function pasa(s) {
     const escrito = s.luego || s.sal;
     return '<div class="sb-caja azul"><div class="sb-barra azul"><span>Lo que hay aquí</span><span>al ejecutar</span></div>' + TODAS.map(v => { const hoy = s.vars.find(x => x.nombre === v.nombre);
-      return '<div class="sb-var' + (hoy ? "" : " aun") + '"><h5>' + esc(v.nombre) + (hoy ? ' <span class="vale">= ' + esc(hoy.valor) + "</span>" : "<span>" + (s.fin ? "ya no existe" : "no existe aquí") + "</span>") + "</h5>" + (v.opciones.length < 2 ? "" : '<div class="sb-fichas">') + (v.opciones.length < 2 ? [] : v.opciones).map(o => '<span class="sb-ficha' + (hoy && CLASE(o) === hoy.clase ? " es" : "") + '"' + (hoy ? "" : ' style="visibility:hidden"') + ">" + esc(o) + "</span>").join("") + (v.opciones.length < 2 ? "" : "</div>") + "</div>"; }).join("") +
+      return '<div class="sb-var' + (hoy ? "" : " aun") + '"><h5>' + esc(v.nombre) + (hoy ? ' <span class="vale">= ' + esc(hoy.valor) + "</span>" : "<span>" + (s.fin ? "ya no existe" : "no existe aquí") + "</span>") + "</h5>" + (v.opciones.length < 2 ? "" : '<div class="sb-fichas">') + (v.opciones.length < 2 ? [] : v.opciones).map(o => '<span class="sb-ficha' + (hoy && TOCA(o, hoy) ? " es" : "") + '"' + (hoy ? "" : ' style="visibility:hidden"') + ">" + esc(o) + "</span>").join("") + (v.opciones.length < 2 ? "" : "</div>") + "</div>"; }).join("") +
       '<div class="sb-sal"><h6>Lo que escribe</h6>' + Array.from({ length: NSAL }, (_, i) => { const x = escrito[i]; return "<p" + (x ? x.error ? ' class="mal"' : "" : ' class="aun"') + ">" + esc(x ? x.error || x.escribe || " " : "·") + "</p>"; }).join("") + "</div></div>";
   }
   function pinta() {
@@ -116,7 +119,7 @@ function monta(D, C, el, clave) {
   pinta();
 }
 function render({ model, el }) {
-  const C = Object.fromEntries(["archivo", "titulo", "etiqueta", "idea", "notas", "corre", "traduce", "variables", "empieza", "todo", "conError"].map(n => [n, model.get(n)])), clave = C.archivo + (C.empieza || "");
+  const C = Object.fromEntries(["archivo", "titulo", "etiqueta", "idea", "notas", "corre", "traduce", "variables", "empieza", "todo", "conError", "alFinal"].map(n => [n, model.get(n)])), clave = C.archivo + (C.empieza || "");
   if (DATOS.has(C.archivo)) return monta(DATOS.get(C.archivo), C, el, clave);
   el.textContent = "Cargando el visualizador…";
   fetch(new URL("../" + C.archivo, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })

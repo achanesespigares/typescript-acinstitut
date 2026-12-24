@@ -1,0 +1,5 @@
+se puede lanzar un 7
+S
+1: ANA ?
+2: 5 5 hola 5 number
+5: 2 3 0
