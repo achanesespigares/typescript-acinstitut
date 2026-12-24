@@ -110,7 +110,7 @@ process.on("exit", () => __l(JSON.stringify(__x))); process.on("uncaughtExceptio
 }
 
 let mal = 0;
-for (const f of readdirSync(join(RAIZ, "programas")).filter(f => f.endsWith(".ts")).sort()) {
+for (const f of readdirSync(join(RAIZ, "programas")).filter(f => f.endsWith(".ts") && !/^(16-esperar-[2-5]|17-)/.test(f)).sort()) {          // los que esperan los lee turnos.mjs
   const nombre = f.slice(0, -3); if (pedidos.length && !pedidos.includes(nombre)) continue;
   const texto = readFileSync(join(RAIZ, "programas", f), "utf8"), { diag, fichas, ss } = lee(texto);
   const D = { programa: f, typescript: VERSION, node: process.version, codigo: texto.replace(/\n$/, "").split("\n"), errores: diag, lectura: fichas, ejecucion: ejecuta(texto, ss) };
