@@ -1,0 +1,1 @@
+{"programa":"13-mapeados-2.ts","typescript":"7.1.2","modo":"objeto","regla":"type Formulario<T> = { [K in keyof T]: string };","piezas":[{"entra":"nombre: string","sale":"nombre: string"},{"entra":"correo: string","sale":"correo: string"},{"entra":"nota: number","sale":"nota: string"}],"total":"{ nombre: string; correo: string; nota: string; }"}

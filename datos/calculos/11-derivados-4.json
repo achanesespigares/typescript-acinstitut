@@ -1,0 +1,1 @@
+{"programa":"11-derivados-4.ts","typescript":"7.1.2","modo":"pasos","regla":"type Talla = (typeof TALLAS)[number];","piezas":[{"entra":"typeof TALLAS","sale":"readonly [\"S\", \"M\", \"L\"]"},{"entra":"(typeof TALLAS)[0]","sale":"\"S\""},{"entra":"(typeof TALLAS)[number]","sale":"\"L\" | \"M\" | \"S\""}]}

@@ -1,0 +1,1 @@
+{"programa":"11-derivados-2.ts","typescript":"7.1.2","modo":"objeto","regla":"type Publico = Omit<Alumno, \"correo\">;","piezas":[{"entra":"nombre: string","sale":"nombre: string"},{"entra":"correo: string","sale":null},{"entra":"nota: number","sale":"nota: number"}],"total":"{ nombre: string; nota: number; }"}

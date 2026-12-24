@@ -10,7 +10,7 @@ TypeScript lee tu programa antes que nadie, y en cada línea sabe algo de cada d
 ```
 
 :::{note} Un libro que está creciendo
-Ya se pueden leer las dos primeras partes. Serán 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
+Ya se pueden leer las tres primeras partes. Serán 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -29,3 +29,10 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 7. [Uniones con etiqueta](capitulos/07-etiqueta.md)
 8. [Lo que puede faltar](capitulos/08-faltar.md)
 9. [unknown y never](capitulos/09-unknown.md) (A fondo)
+
+**Parte III · Tipos que se calculan**
+
+10. [Genéricos](capitulos/10-genericos.md)
+11. [Tipos a partir de otros](capitulos/11-derivados.md)
+12. [Tipos condicionales](capitulos/12-condicionales.md) (A fondo)
+13. [Transformar un tipo entero](capitulos/13-mapeados.md) (A fondo)

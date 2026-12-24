@@ -40,7 +40,7 @@ const md = t => String(t).split("`").map((s, i) => i % 2 ? "<code>" + esc(s).rep
 const lista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs.at(-1);
 const CLASE = o => /\[\]$|^Array</.test(o) ? "lista" : /^"/.test(o) ? "string" : /^-?\d/.test(o) ? "number" : /^\{/.test(o) ? "object" : o;   // qué ficha le toca a un valor
 // ¿Es esta la ficha de lo que hay? Un literal ("M"), el que vale lo mismo; un objeto con etiqueta, el que se llama como ella; lo demás, por su clase
-const TOCA = (o, h) => /^("|-?\d)/.test(o) ? h.valor === o : h.etiqueta ? o.toLowerCase() === h.etiqueta : h.clase === "object" && /^[A-Z]/.test(o) ? true : CLASE(o) === h.clase;
+const TOCA = (o, h) => /^\{/.test(o) ? h.clase === "object" && [...o.matchAll(/(\w+): (true|false|"[^"]*"|-?\d+);/g)].every(([, c, v]) => h.valor.includes(c + ": " + v)) : /^("|-?\d)/.test(o) ? h.valor === o : h.etiqueta ? o.toLowerCase() === h.etiqueta : h.clase === "object" && /^[A-Z]/.test(o) ? true : CLASE(o) === h.clase;
 const LLAMA = { error: "un error", string: "un texto", number: "un número", lista: "una lista", boolean: "sí o no", object: "un objeto" };
 const MEMO = new Map(), DATOS = new Map();
 

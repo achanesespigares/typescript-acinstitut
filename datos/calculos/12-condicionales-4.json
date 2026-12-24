@@ -1,0 +1,1 @@
+{"programa":"12-condicionales-4.ts","typescript":"7.1.2","modo":"union","regla":"type Lista<T> = T extends unknown ? T[] : never;","ramas":{"si":[36,39],"no":[42,47]},"piezas":[{"entra":"string","pregunta":"unknown","cabe":true,"sale":"string[]"},{"entra":"number","pregunta":"unknown","cabe":true,"sale":"number[]"}],"total":"string[] | number[]"}

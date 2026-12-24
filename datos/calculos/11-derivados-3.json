@@ -1,0 +1,1 @@
+{"programa":"11-derivados-3.ts","typescript":"7.1.2","modo":"pasos","regla":"type Alumno = { nombre: string; correo: string; nota: number };","piezas":[{"entra":"keyof Alumno","sale":"\"correo\" | \"nombre\" | \"nota\""},{"entra":"Alumno[\"nota\"]","sale":"number"},{"entra":"Alumno[keyof Alumno]","sale":"string | number"}]}
