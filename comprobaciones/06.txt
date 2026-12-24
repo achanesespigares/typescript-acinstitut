@@ -1,0 +1,9 @@
+2: GOL! [] [!]
+3: Hola, Ana | Hola | Hola
+4: [ 'Ana' ] [ 'Ana', 'Leo' ]
+5: 2026 1605
+7: TURRÓN
+8: object
+as: 1.2
+as: TypeError: precio.replace is not a function
+suma sin convertir: 1,203.5 | Number: NaN
