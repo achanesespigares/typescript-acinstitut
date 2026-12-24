@@ -122,7 +122,7 @@ npx tsc --noEmit --strict pan.ts
 ```
 
 - `--noEmit`: solo léelo, no escribas ningún archivo.
-- `--strict`: sé estricto. En este libro, siempre.
+- `--strict`: sé estricto. En TypeScript 7 ya viene puesto. Lo escribimos para que se vea, y porque en versiones anteriores no lo estaba.
 
 Con un editor como VS Code no hace falta ni eso: subraya mientras escribes, como el móvil.
 

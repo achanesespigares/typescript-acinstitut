@@ -10,7 +10,7 @@ TypeScript lee tu programa antes que nadie, y en cada línea sabe algo de cada d
 ```
 
 :::{note} Un libro que está creciendo
-Ya se pueden leer las cuatro primeras partes. Serán 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
+Ya se pueden leer las cinco primeras partes. Serán 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -43,3 +43,10 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 15. [Datos de fuera: la frontera](capitulos/15-frontera.md)
 16. [Esperar: promesas y async](capitulos/16-esperar.md)
 17. [El bucle de eventos](capitulos/17-bucle.md) (A fondo)
+
+**Parte V · Trabajar como profesional**
+
+18. [Módulos](capitulos/18-modulos.md)
+19. [Una página que responde](capitulos/19-pagina.md)
+20. [Pruebas](capitulos/20-pruebas.md)
+21. [Configurar el compilador](capitulos/21-opciones.md) (A fondo)

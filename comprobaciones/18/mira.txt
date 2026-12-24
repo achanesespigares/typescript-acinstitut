@@ -1,0 +1,7 @@
+1: d b c a
+x.ts: SyntaxError: The requested module './notas.ts' does not provide an export named 'Alumno'
+y.ts: 7
+z.ts: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '…/notas' imported from …/z.ts
+w.ts: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'notas' imported from …/w.ts
+círculo de tipos: m
+tercer cajón: Café: 2 €

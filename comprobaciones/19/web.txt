@@ -1,0 +1,8 @@
+tsc 0  ['busca.js', 'leeNota.js', 'notas.js', 'votos.js']
+('', 'Aún no hay notas', '')
+'7,5' ('7.5', 'Media: 7.5', '')
+'diez' ('7.5', 'Media: 7.5', 'Escribe un número del 0 al 10')
+'' ('7.5', 'Media: 7.5', 'Escribe un número del 0 al 10')
+'9' ('7.5 · 9', 'Media: 8.3', '')
+deshacer ('7.5', 'Media: 7.5', '')
+2 votos → 0 votos
