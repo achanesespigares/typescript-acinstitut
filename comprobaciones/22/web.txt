@@ -1,0 +1,15 @@
+comprueba 0 ['pass 5', 'fail 0']
+web 0
+1. ¿Cuándo desaparecen los tipos? /  / Al escribirlosAntes de ejecutarNunca
+1. ¿Cuándo desaparecen los tipos? /  / ¡Bien! /  / Seguir
+Intro: 2. ¿Cuánto es 7 / 2 en TypeScript? /  / Responder
+2. ¿Cuánto es 7 / 2 en TypeScript? /  / ¡Bien! /  / Seguir
+3. Un dato que llega de fuera, ¿qué tipo le pones? /  / No. Era: unknown /  / Seguir
+Has acertado 2 de 3 /  / Otra vez
+1. ¿Cuándo desaparecen los tipos? /  / Al escribirlosAntes de ejecutarNunca
+etiqueta: 1. ¿<img src=x onerror=document.title=1>? /  / Responder | título Cuestionario
+vacío: No se han podido cargar las preguntas.
+2: 2 ['juego.ts', 'pinta.ts']
+3 sin la regla: 2
+3 y 4: 0 ['pass 7', 'fail 0']
+5: [True, False]

@@ -1,0 +1,5 @@
+[
+  { "texto": "¿Cuándo desaparecen los tipos?", "opciones": ["Al escribirlos", "Antes de ejecutar", "Nunca"], "buena": 1 },
+  { "texto": "¿Cuánto es 7 / 2 en TypeScript?", "buena": 3.5 },
+  { "texto": "Un dato que llega de fuera, ¿qué tipo le pones?", "opciones": ["any", "string", "unknown"], "buena": 2 }
+]

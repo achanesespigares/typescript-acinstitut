@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "scripts": {
+    "comprueba": "tsc && node --test",
+    "web": "tsc -p tsconfig.web.json"
+  }
+}

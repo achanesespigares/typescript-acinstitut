@@ -7,3 +7,6 @@ __pycache__/
 vista/
 
 *.pgm
+# lo escribe tsc al probar el cuestionario
+programas/22-cuestionario/web/*.js
+programas/23-visualizador/web/

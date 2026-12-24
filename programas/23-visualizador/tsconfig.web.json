@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "web",
+    "rewriteRelativeImportExtensions": true
+  },
+  "files": ["visualizador.mts"]
+}

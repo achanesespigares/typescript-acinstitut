@@ -1,0 +1,10 @@
+tipos 0 · graba (0, '6')
+pasos 16
+cuerdas y fotos True
+1: ['15', '13']
+6: 0 [ 6, 6, 6, 6 ]
+entero: (16, ('▶ console.log(a);', 'a = 6 · b = 0', False, True))
+3, vacía: (('', '', False, False), '')
+rota: Faltan los pasos
+2, 4 y 5: tipos (0, '')
+teclas: ['a = 48 · b = 18 *', 'a = 48 · b = 18', 'a = 48 · b = 18 · resto = 12 *', 'a = 18 * · b = 18 · resto = 12', ('▶ console.log(a);', 'a = 6 · b = 0', False, True), ('◀ desde el final', ('▶ while (b !== 0) {', 'a = 6 · b = 0', False, False)), ('▶ let a = 48;', 'a = 48 *', True, False)]

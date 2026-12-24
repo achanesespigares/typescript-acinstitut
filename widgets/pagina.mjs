@@ -17,7 +17,7 @@ const ESTILOS = `
 .pa-sal{ border-top:2px solid var(--tinta); padding:8px 12px; font:500 13.5px/1.6 var(--mono); } .pa-sal h6{ margin:0 0 2px; font:600 12.5px/1.3 var(--titulo); color:var(--banda); } .pa-sal p{ min-height:1.6em; overflow-wrap:anywhere; } .pa-sal .aun{ visibility:hidden; } .pa-sal small{ font:500 12.5px var(--mono); color:var(--banda); margin-right:8px; }
 .pa-cod .va{ background:color-mix(in srgb,var(--acento) 20%,#fff); box-shadow:inset 4px 0 0 var(--acento); }
 .pa-escena{ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); } @container (max-width:640px){ .pa-escena{ grid-template-columns:minmax(0,1fr); } .pa-escena > :last-child{ order:-1; } }
-.pa-hoja{ padding:16px 14px; min-height:var(--hoja,110px); font:400 16px/1.5 var(--texto); } .pa-hoja p{ margin:8px 0 0; min-height:1.5em; } .pa-hoja p:first-child{ margin-top:0; } .pa-hoja button{ font:600 15px/1 var(--texto); padding:11px 16px; border:1px solid #666; border-radius:6px; background:#EDEDED; color:#111; cursor:pointer; } .pa-hoja button:hover{ background:#E0E0E0; } .pa-hoja label{ display:block; margin-bottom:4px; } .pa-hoja input{ font:400 16px var(--texto); padding:9px 10px; border:1px solid #666; border-radius:6px; width:6.5em; margin-right:6px; background:#fff; color:#111; } .pa-hoja #cuenta, .pa-hoja #media{ font-size:20px; font-weight:700; } .pa-hoja #aviso{ color:#9A1B1B; font-weight:600; } .pa-hoja #boton{ margin-top:10px; } .pa-hoja.foto{ background:repeating-linear-gradient(135deg,#fff 0 9px,#FAF6F5 9px 18px); pointer-events:none; }
+.pa-hoja{ padding:16px 14px; min-height:var(--hoja,110px); font:400 16px/1.5 var(--texto); } .pa-hoja p{ margin:8px 0 0; min-height:1.5em; } .pa-hoja p:first-child{ margin-top:0; } .pa-hoja button{ font:600 15px/1 var(--texto); padding:11px 16px; border:1px solid #666; border-radius:6px; background:#EDEDED; color:#111; cursor:pointer; } .pa-hoja button:hover{ background:#E0E0E0; } .pa-hoja label{ display:block; margin-bottom:4px; } .pa-hoja input{ font:400 16px var(--texto); padding:9px 10px; border:1px solid #666; border-radius:6px; width:6.5em; margin-right:6px; background:#fff; color:#111; } .pa-hoja #cuenta, .pa-hoja #media{ font-size:20px; font-weight:700; } .pa-hoja #aviso{ color:#9A1B1B; font-weight:600; } .pa-hoja #boton{ margin-top:10px; } .pa-hoja pre{ font:400 13px/1.6 var(--mono); margin:10px 0 0; padding:8px 10px; background:var(--fondo); border:0; border-radius:0; overflow:auto; } .pa-hoja button:disabled{ opacity:.4; cursor:default; } .pa-hoja pre + p{ font:600 14px/1.5 var(--mono); } .pa-hoja.foto{ background:repeating-linear-gradient(135deg,#fff 0 9px,#FAF6F5 9px 18px); pointer-events:none; }
 .pa-est{ border-top:2px solid var(--tinta); padding:8px 12px; min-height:74px; } .pa-est h6{ margin:0 0 2px; font:600 12.5px/1.3 var(--titulo); color:var(--banda); } .pa-est p{ font:600 14px/1.5 var(--mono); overflow-wrap:anywhere; } .pa-est .cambia{ color:var(--acento); }
 .pa:fullscreen{ overflow:auto; margin:0; border-radius:0; font-size:20px; padding:24px 32px; } .pa:fullscreen .pa-tit{ font-size:26px; } .pa:fullscreen .pa-cod{ font-size:20px; }
 `;
@@ -33,18 +33,20 @@ function monta(M, C, el) {
   const q = s => el.querySelector(s), raiz = q(".pa");
   q(".pa-tit").textContent = C.titulo || ""; q(".pa-etq").textContent = C.etiqueta || ""; q(".pa-idea").innerHTML = md(C.idea || "");
   q(".pa-escena").innerHTML = '<div class="pa-caja"><div class="pa-barra"><span>' + esc(D.programa) + '</span><span class="pa-l"></span></div><pre class="pa-cod" tabindex="0">' + D.codigo.map((l, i) => "<span data-l='" + (i + 1) + "'><i>" + (i + 1) + "</i>" + (esc(l) || " ") + "</span>").join("") + '</pre></div><div class="pa-caja"><div class="pa-barra vino"><span>La página</span><span class="pa-q"></span></div><div class="pa-hoja pa-viva"></div><div class="pa-hoja foto" inert hidden></div><div class="pa-est"><h6>El estado</h6><p></p></div></div>';
-  const viva = q(".pa-viva"), foto = q(".pa-hoja.foto"); viva.innerHTML = D.html;
+  if (D.codigo.length > 34) q(".pa-cod").style.maxHeight = "35em"; const viva = q(".pa-viva"), foto = q(".pa-hoja.foto"); viva.innerHTML = D.html;
   const copia = () => { const c = viva.cloneNode(true), a = viva.querySelectorAll("input"); c.querySelectorAll("input").forEach((x, i) => x.setAttribute("value", a[i].value)); return c.innerHTML; };
   let ultimo = ""; const doc = { querySelector: s => viva.querySelector(s), createElement: t => document.createElement(t) };
   M.arranca(doc, (l, f) => { let v = "todavía no existe"; try { v = D.estado + " = " + verlo(f()); } catch { /* aún no se ha declarado */ } ultimo = f; if (graba) cinta.push({ l, v, foto: copia() }); });
   const ahora = () => D.estado + " = " + verlo(ultimo());
   // Se graba lo que haga el programa al tocar la página, y después se pasa despacio
   for (const e of ["click", "submit"]) { viva.addEventListener(e, () => { graba = true; cinta = []; }, true); viva.addEventListener(e, () => { graba = false; if (cinta.length) { cinta.push({ l: 0, v: ahora(), foto: copia() }); k = lento ? 0 : -1; pinta(); if (lento) q(".pa-sigue").focus(); } }); }
+  const coloca = el.coloca = () => { const pre = q(".pa-cod"), va = q(".va"); if (va && pre.scrollHeight > pre.clientHeight) pre.scrollTop += va.getBoundingClientRect().top - pre.getBoundingClientRect().top - pre.clientHeight / 2; };
   function pinta() {
     const p = k >= 0 ? cinta[k] : null; viva.hidden = !!p; foto.hidden = !p; if (p) { foto.innerHTML = p.foto; }
     q(".pa-narr").innerHTML = md(!p ? C.toca || "Toca la página." : !p.l ? C.fin || "Ha acabado. Vuelve a la página y prueba otra cosa." : (C.notas || {})[p.l] || "Línea " + p.l + ".");
     q(".pa-l").textContent = p ? p.l ? "línea " + p.l : "ha acabado" : "esperando"; q(".pa-q").textContent = p ? "una foto de ese momento" : "tócala"; const e = q(".pa-est p"), v = p ? p.v : ahora(); e.textContent = v; e.className = p && k > 0 && cinta[k - 1].v !== p.v ? "cambia" : "";
     el.querySelectorAll(".pa-cod > span").forEach(s => s.className = p && Number(s.dataset.l) === p.l ? "va" : "");
+    coloca();
     q(".pa-cuenta").textContent = p ? "Paso " + (k + 1) + " de " + cinta.length : ""; q(".pa-atras").disabled = !(k > 0); q(".pa-sigue").disabled = !p || k === cinta.length - 1; q(".pa-vivo").disabled = !p; q(".pa-lento").setAttribute("aria-pressed", String(lento));
   }
   q(".pa-sigue").addEventListener("click", () => { if (k < cinta.length - 1) k++; pinta(); }); q(".pa-atras").addEventListener("click", () => { if (k > 0) k--; pinta(); });
@@ -58,7 +60,7 @@ function monta(M, C, el) {
 function render({ model, el }) {
   const C = Object.fromEntries(["archivo", "titulo", "etiqueta", "idea", "toca", "notas", "fin"].map(n => [n, model.get(n)]));
   // Si el libro vuelve a pintar el visualizador, se sigue con la misma página: lo que se ha tocado no se pierde
-  const clave = C.archivo + "|" + C.titulo, pon = D => { let caja = MEMO.get(clave); if (!caja) { caja = document.createElement("div"); MEMO.set(clave, caja); monta(D, C, caja); } el.replaceChildren(caja); };
+  const clave = C.archivo + "|" + C.titulo, pon = D => { let caja = MEMO.get(clave); if (!caja) { caja = document.createElement("div"); MEMO.set(clave, caja); monta(D, C, caja); } if (caja.parentNode !== el) el.replaceChildren(caja); caja.coloca(); };
   if (DATOS.has(C.archivo)) return pon(DATOS.get(C.archivo));
   el.textContent = "Cargando el visualizador…";
   import(new URL("../" + C.archivo, import.meta.url).href)
