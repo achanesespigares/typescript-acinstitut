@@ -42,9 +42,12 @@ function sitios(sf, texto) {
     if (n.kind === K.Block) return bloque(n.statements, vars, fun);
     if (FUNCIONES.has(n.kind)) { const v = [...vars, ...n.parameters.filter(p => p.name.kind === K.Identifier).flatMap(conCampos)]; if (n.body) dentro(n.body, v, n.name ? n.name.text : "función sin nombre"); return; }
     if (n.kind === K.ForOfStatement) { const v = [...vars]; for (const d of n.initializer.declarations || []) v.push({ nombre: d.name.text, nodo: d }); return dentro(n.statement, v, fun); }
+    if (n.kind === K.ForStatement && n.initializer && n.initializer.declarations) { const v = [...vars]; for (const d of n.initializer.declarations) v.push({ nombre: d.name.text, nodo: d }); return dentro(n.statement, v, fun); }
     for (const c of hijos(n)) dentro(c, vars, fun);
   };
   bloque(sf.statements, [], "");
+  const alFinal = []; for (const s of sf.statements) declara(s, alFinal);          // al acabar: linea 0
+  res.push({ pos: texto.length, linea: 0, fun: "", vars: alFinal });
   return res;
 }
 const inserta = (texto, ss, f) => [...ss].sort((a, b) => b.pos - a.pos).reduce((t, s) => t.slice(0, s.pos) + f(s) + t.slice(s.pos), texto);
@@ -84,7 +87,7 @@ function lee(texto) {
 function ejecuta(texto, ss) {
   const dir = mkdtempSync(join(tmpdir(), "leer-")), f = join(dir, "p.ts");
   const cab = `import { inspect as __i } from "node:util"; const __x: any[] = []; const __q = (v: any) => v === null ? "null" : v === undefined ? "undefined" : Array.isArray(v) ? "lista" : typeof v;
-const __p = (l: number, d: any) => { __x.push({ linea: l, vars: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, { valor: __i(v, { breakLength: 60 }).replace(/'([^'"]*)'/g, '"$1"').replace(/^\\[ (.*) \\]$/s, "[$1]"), clase: __q(v) }])) }); };
+const __p = (l: number, d: any) => { __x.push({ linea: l, vars: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, { valor: (typeof v === "function" ? "una función" : __i(v, { breakLength: Infinity, compact: 9 })).replace(/'([^'"]*)'/g, '"$1"').replace(/^\\[ (.*) \\]$/s, "[$1]"), clase: __q(v) }])) }); };
 const __l = console.log; console.log = (...a: any[]) => { __x.push({ escribe: a.map(x => typeof x === "string" ? x : __i(x)).join(" ") }); };
 process.on("exit", () => __l(JSON.stringify(__x))); process.on("uncaughtException", e => { __x.push({ error: e.name + ": " + e.message }); process.exit(0); });
 `;
@@ -98,7 +101,7 @@ let mal = 0;
 for (const f of readdirSync(join(RAIZ, "programas")).filter(f => f.endsWith(".ts")).sort()) {
   const nombre = f.slice(0, -3); if (pedidos.length && !pedidos.includes(nombre)) continue;
   const texto = readFileSync(join(RAIZ, "programas", f), "utf8"), { diag, fichas, ss } = lee(texto);
-  const D = { programa: f, typescript: VERSION, node: process.version, codigo: texto.replace(/\n$/, "").split("\n"), errores: diag, lectura: fichas, ejecucion: diag.length ? [] : ejecuta(texto, ss) };
+  const D = { programa: f, typescript: VERSION, node: process.version, codigo: texto.replace(/\n$/, "").split("\n"), errores: diag, lectura: fichas, ejecucion: ejecuta(texto, ss) };
   const sal = join(SAL, nombre + ".json"), nuevo = JSON.stringify(D) + "\n";
   if (comprobar) { const ok = existsSync(sal) && readFileSync(sal, "utf8") === nuevo; if (!ok) mal++; console.log(ok ? "bien" : "DISTINTA", nombre); }
   else { writeFileSync(sal, nuevo); console.log("escrita", nombre, `· ${fichas.length} sitios · ${diag.length} errores`); }

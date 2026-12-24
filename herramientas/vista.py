@@ -7,7 +7,7 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("El tipo se estrecha", ["06-estrechar"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-javascript", "02-variables", "03-objetos", "04-funciones"]), ("El tipo se estrecha", ["06-estrechar"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def bloques(lineas):
     """Convierte las directivas de MyST que usa el libro; el resto es Markdown."""
@@ -62,8 +62,8 @@ SAL.mkdir(exist_ok=True)
 for c in ("widgets", "datos"): shutil.copytree(RAIZ / c, SAL / c, dirs_exist_ok=True)
 (SAL / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TypeScript · capítulo de muestra</title>
-<meta name="claude:search" content="Capítulo de muestra del libro de TypeScript en español, «Estrechar un tipo»: qué sabe el compilador de cada variable en cada línea, con fichas que se tumban, modo predicción, comparación con lo que pasa al ejecutar, ejercicios y solucionario.">
+<title>TypeScript · primeros capítulos</title>
+<meta name="claude:search" content="Primeros capítulos del libro de TypeScript en español: qué sabe el compilador de cada variable en cada línea, con fichas que se tumban, modo predicción, comparación con lo que pasa al ejecutar, ejercicios y solucionario.">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#161214);--ink:light-dark(#111,#f1ecee);--mut:light-dark(#555,#b9b0b4);--ac:light-dark(#7A1F36,#e79aad);--sua:light-dark(#F6F0EE,#2a2024);--lin:light-dark(#d4d4d4,#443a3e);--cod:light-dark(#f4f4f4,#211b1e)}}
@@ -90,7 +90,7 @@ li{{margin:.35em 0}}footer{{display:flex;justify-content:space-between;gap:20px;
 @media(max-width:860px){{main{{display:block}}header button{{display:block}}.pil{{display:none}}header strong{{margin-right:auto}}nav{{display:none;position:static;max-height:none}}nav.on{{display:block}}nav a{{padding:11px 8px}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}
 </style></head><body>
-<header>{logo}<strong>TypeScript</strong><span class="pil">Capítulo de muestra</span><button>Capítulos</button></header>
+<header>{logo}<strong>TypeScript</strong><span class="pil">Primeros capítulos</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
 import sabe from "./widgets/sabe.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";

@@ -19,6 +19,12 @@ project:
   toc:
     - file: index.md
     - file: capitulos/00-como-leer.md
+    - title: Parte I · Primeros pasos
+      children:
+        - file: capitulos/01-javascript.md
+        - file: capitulos/02-variables.md
+        - file: capitulos/03-objetos.md
+        - file: capitulos/04-funciones.md
     - title: Parte II · El tipo se estrecha
       children:
         - file: capitulos/06-estrechar.md

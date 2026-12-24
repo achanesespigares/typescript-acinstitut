@@ -1,0 +1,11 @@
+1.1: Infinity | 1.2: Hola, Ana. Hola, Ana.  | undefined * 3 = NaN
+2.2: 14
+2.4: 12 NaN 0 NaN NaN 1.5
+2 números: 3.5 0.30000000000000004 false 9007199254740992 3 1
+2: Ana tiene 4 entradas
+3.2: 180
+3.4: no hay décima
+3.6: 7 { x: 7, y: 0 }
+4.1: 6 9 | 4.2: 9 undefined | 4.3: 1 undefined
+4.4: [ 3, 6, 3 ] [ 'Leonor' ]
+4.6: 18
