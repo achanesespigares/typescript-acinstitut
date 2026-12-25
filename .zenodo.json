@@ -1,0 +1,31 @@
+{
+  "title": "Mirar y ver · TypeScript · cómo piensa tu código",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "version": "0.1.0",
+  "language": "spa",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "creators": [
+    {
+      "name": "Chanes Espigares, Antonio"
+    }
+  ],
+  "imprint_publisher": "AC Institut",
+  "description": "<p>Libro para aprender TypeScript viendo lo que sabe el compilador de cada dato, línea a línea, y lo que pasa después al ejecutar. Hecho con TypeScript 7.1 y Node 22. Dos rutas en cada capítulo (base y a fondo).</p><p>Son 23 capítulos. Se lee en <a href=\"https://typescript.antonychanes.com\">typescript.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.</p>",
+  "keywords": [
+    "TypeScript",
+    "JavaScript",
+    "tipos",
+    "programación",
+    "educación",
+    "visualización de código",
+    "Jupyter Book"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://typescript.antonychanes.com",
+      "relation": "isSourceOf"
+    }
+  ]
+}
