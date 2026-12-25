@@ -1,5 +1,7 @@
 # Mirar y ver · TypeScript · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1510218445.svg)](https://doi.org/10.5281/zenodo.25641634)
+
 Libro de TypeScript de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo») y publicación en GitHub Pages, en <https://typescript.antonychanes.com>.
 
 Completo: 23 capítulos en seis partes. Hecho con **TypeScript 7.1** y **Node 22**.
@@ -39,5 +41,13 @@ node herramientas/turnos.mjs
 node herramientas/proyectos.mjs
 for h in modulos pagina pruebas opciones; do node herramientas/$h.mjs; done
 ```
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · TypeScript · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641635>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641634>, que lleva a la última versión.
+
+## Licencia
 
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. © Antonio Chanes Espigares · AC Institut.
