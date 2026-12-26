@@ -55,3 +55,9 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 
 22. [Un cuestionario en el navegador](capitulos/22-cuestionario.md)
 23. [El visualizador de esta colección](capitulos/23-visualizador.md)
+
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · TypeScript · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641635](https://zenodo.org/records/25641635)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641634](https://zenodo.org/records/25641634), que lleva siempre a la última.
+:::
