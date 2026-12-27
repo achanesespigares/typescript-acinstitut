@@ -1,63 +1,63 @@
 ---
 title: Mirar y ver · TypeScript
-subtitle: cómo piensa tu código
+subtitle: how your code thinks
 ---
 
-TypeScript lee tu programa antes que nadie, y en cada línea sabe algo de cada dato. Este libro enseña qué sabe.
+TypeScript reads your program before anyone else does, and at every line it knows something about each piece of data. This book shows you what it knows. (*Mirar y ver* is Spanish for “to look and to see”.)
 
 ```{anywidget} ./widgets/rutas.mjs
 {}
 ```
 
-:::{note} El libro está completo
-Son 23 capítulos, en seis partes. Todo usa **TypeScript 7.1**.
+:::{note} The book is complete
+It has 23 chapters, in six parts. Everything uses **TypeScript 7.1**.
 :::
 
-Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
+Start with [How to read this book](chapters/00-how-to-read.md).
 
-**Parte I · Primeros pasos**
+**Part I · First steps**
 
-1. [Qué añade a JavaScript](capitulos/01-javascript.md)
-2. [Variables y tipos](capitulos/02-variables.md)
-3. [Objetos y listas](capitulos/03-objetos.md)
-4. [Funciones](capitulos/04-funciones.md)
+1. [What it adds to JavaScript](chapters/01-javascript.md)
+2. [Variables and types](chapters/02-variables.md)
+3. [Objects and lists](chapters/03-objects.md)
+4. [Functions](chapters/04-functions.md)
 
-**Parte II · El tipo se estrecha**
+**Part II · The type narrows**
 
-5. [Uniones](capitulos/05-uniones.md)
-6. [Estrechar un tipo](capitulos/06-estrechar.md)
-7. [Uniones con etiqueta](capitulos/07-etiqueta.md)
-8. [Lo que puede faltar](capitulos/08-faltar.md)
-9. [unknown y never](capitulos/09-unknown.md) (A fondo)
+5. [Unions](chapters/05-unions.md)
+6. [Narrowing a type](chapters/06-narrowing.md)
+7. [Tagged unions](chapters/07-tags.md)
+8. [What may be missing](chapters/08-missing.md)
+9. [unknown and never](chapters/09-unknown.md) (In depth)
 
-**Parte III · Tipos que se calculan**
+**Part III · Types that are worked out**
 
-10. [Genéricos](capitulos/10-genericos.md)
-11. [Tipos a partir de otros](capitulos/11-derivados.md)
-12. [Tipos condicionales](capitulos/12-condicionales.md) (A fondo)
-13. [Transformar un tipo entero](capitulos/13-mapeados.md) (A fondo)
+10. [Generics](chapters/10-generics.md)
+11. [Types made from other types](chapters/11-derived.md)
+12. [Conditional types](chapters/12-conditional.md) (In depth)
+13. [Transforming a whole type](chapters/13-mapped.md) (In depth)
 
-**Parte IV · Cuando ya corre**
+**Part IV · Once it's running**
 
-14. [Los tipos desaparecen](capitulos/14-borrar.md)
-15. [Datos de fuera: la frontera](capitulos/15-frontera.md)
-16. [Esperar: promesas y async](capitulos/16-esperar.md)
-17. [El bucle de eventos](capitulos/17-bucle.md) (A fondo)
+14. [Types disappear](chapters/14-erasing.md)
+15. [Data from outside: the boundary](chapters/15-boundary.md)
+16. [Waiting: promises and async](chapters/16-waiting.md)
+17. [The event loop](chapters/17-event-loop.md) (In depth)
 
-**Parte V · Trabajar como profesional**
+**Part V · Working like a professional**
 
-18. [Módulos](capitulos/18-modulos.md)
-19. [Una página que responde](capitulos/19-pagina.md)
-20. [Pruebas](capitulos/20-pruebas.md)
-21. [Configurar el compilador](capitulos/21-opciones.md) (A fondo)
+18. [Modules](chapters/18-modules.md)
+19. [A page that responds](chapters/19-page.md)
+20. [Tests](chapters/20-testing.md)
+21. [Configuring the compiler](chapters/21-options.md) (In depth)
 
-**Parte VI · Dos proyectos**
+**Part VI · Two projects**
 
-22. [Un cuestionario en el navegador](capitulos/22-cuestionario.md)
-23. [El visualizador de esta colección](capitulos/23-visualizador.md)
+22. [A quiz in the browser](chapters/22-quiz.md)
+23. [This collection's viewer](chapters/23-viewer.md)
 
-:::{note} Cómo citar este libro
-Chanes Espigares, A. (2026). *Mirar y ver · TypeScript · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641635](https://zenodo.org/records/25641635)
+:::{note} How to cite this book
+Chanes Espigares, A. (2026). *Mirar y ver · TypeScript · cómo piensa tu código* (version 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641635](https://zenodo.org/records/25641635)
 
-Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641634](https://zenodo.org/records/25641634), que lleva siempre a la última.
+That is the reference of the original, in Spanish; this is its English edition. That version is stored in Zenodo and doesn't change. To recommend the book, use [https://doi.org/10.5281/zenodo.25641634](https://zenodo.org/records/25641634), which always leads to the latest one.
 :::
