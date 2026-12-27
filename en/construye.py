@@ -1,12 +1,13 @@
 """construye.py · monta el libro en inglés en en/_obra y, con --web, lo construye con MyST en /en.
 
-    python3 en/construye.py            capítulos, visualizadores y datos (sin web)
-    python3 en/construye.py --web      además, la web en en/_obra/_build/html, lista para copiar a /en
-    python3 en/construye.py --graba    antes, vuelve a preguntar al compilador y a Node con los programas en inglés
-                                       y guarda lo que contestan en en/datos
+    python3 en/construye.py              capítulos, visualizadores y datos (sin web)
+    python3 en/construye.py --web        además, la web en en/_obra/_build/html, lista para copiar a /en
+    python3 en/construye.py --graba      antes, vuelve a preguntar al compilador y a Node con los programas en inglés
+                                         (en/programs) y guarda lo que contestan en en/datos
+    python3 en/construye.py --comprobar  lo mismo, sin guardar nada: se para si algo ha cambiado
 
-Lo que contestan (en/datos) se guarda en el repositorio, como hace el libro en español con datos/. Sin --graba solo se
-comprueba que siga siendo lo mismo: si no, avisa y para.
+Lo que contestan se guarda en el repositorio, como hace el libro en español con datos/: así, al publicar, no depende de la
+versión de Node que haya ese día. Tras cambiar un programa hay que pasar --graba.
 """
 import os, shutil, subprocess, sys
 from pathlib import Path
@@ -41,21 +42,29 @@ if texto.count(TITULO_A_FONDO[0]) != 1:
 css.write_text(texto.replace(*TITULO_A_FONDO) + (EN / "estilo-en.css").read_text(encoding="utf-8"), encoding="utf-8")
 (OBRA / "node_modules").symlink_to(RAIZ / "node_modules")
 shutil.copy(RAIZ / "package.json", OBRA)
-corre(sys.executable, EN / "traduce.py", *[x for f in WIDGETS for x in (RAIZ / f, EN / "textos" / (Path(f).name + ".txt"), OBRA / f)],
-      *[x for f in HERRAMIENTAS for x in (RAIZ / f, EN / "textos" / f"herramientas-{Path(f).name}.txt", OBRA / f)])
 
+
+def traduce(archivos, tabla):
+    corre(sys.executable, EN / "traduce.py", *[x for f in archivos for x in (RAIZ / f, EN / "textos" / tabla.format(Path(f).name), OBRA / f)])
+
+
+traduce(WIDGETS, "{}.txt")
 graba = "--graba" in sys.argv
+if graba or "--comprobar" in sys.argv:
+    traduce(HERRAMIENTAS, "herramientas-{}.txt")
 if graba:
     for d in ("lecturas", "calculos", "borrados", "turnos", "modulos", "paginas", "pruebas", "opciones", "cuestionario", "proyectos"):
         (OBRA / "datos" / d).mkdir(parents=True, exist_ok=True)
 else:
     shutil.copy(EN / "datos" / "mini.mjs", OBRA / "widgets")
-for f in HERRAMIENTAS:
-    corre("node", "--disable-warning=ExperimentalWarning", OBRA / f, *([] if graba else ["--comprobar"]))
+if graba or "--comprobar" in sys.argv:
+    for f in HERRAMIENTAS:
+        corre("node", "--disable-warning=ExperimentalWarning", OBRA / f, *([] if graba else ["--comprobar"]))
 if graba:
     shutil.copy(OBRA / "widgets" / "mini.mjs", OBRA / "datos")
     shutil.rmtree(EN / "datos", ignore_errors=True)
     shutil.copytree(OBRA / "datos", EN / "datos")
+    shutil.copy(EN / "datos" / "proyectos" / "23-recording.json", EN / "programs" / "23-viewer" / "recording.json")
 if "--web" in sys.argv:
     corre(RAIZ / "node_modules" / ".bin" / "myst", "build", "--html", cwd=OBRA, env={**os.environ, "BASE_URL": "/en"})
     shutil.copytree(OBRA / "datos", OBRA / "_build" / "html" / "datos")
