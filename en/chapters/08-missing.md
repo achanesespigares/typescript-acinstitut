@@ -213,7 +213,7 @@ What type does something have when you don't know what it is?
 
    The default value from chapter 4 works too: `name = "whoever you are"`.
 2. The volume, with `??`: a 0 is “muted”, and it has to be respected. The nickname, with `||`: if it's empty, `""` arrives, and there we **do** want the fallback. `??` would leave the string empty.
-3. `5`, `0`, `"nothing"` and `false`. `??` only looks at whether something is missing: `0` and `false` are there.
+3. `5`, `0`, `"nothing"` and `false`. `??` only looks at whether something is missing: `0` and `false` are there. If you paste them into the editor, TypeScript underlines them: the value on the left is written right there, so it already knows what you'll get. With a variable, it wouldn't complain.
 4. `g.leader?.email ?? "no email"`.
 
 ::::{div}

@@ -2,7 +2,7 @@ aria-label="Paso anterior"⟹aria-label="Previous step"
 sigue">Paso ▶⟹sigue">Step ▶
 title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
 "Lo que se ejecuta: JavaScript"⟹"What runs: JavaScript"
-"borradas " + letras + " letras de " + total : "en color, los tipos"⟹letras + " characters erased out of " + total : "in color, the types"
+"borrados " + letras + " caracteres de " + total : "en color, los tipos"⟹letras + " characters erased out of " + total : "in color, the types"
 <h6>Lo que escribe</h6>⟹<h6>What it prints</h6>
 "Paso " + (k + 1) + " de " + (ULT + 1)⟹"Step " + (k + 1) + " of " + (ULT + 1)
 Cargando el visualizador…⟹Loading the viewer…

@@ -213,7 +213,7 @@ Ahora imagina que llega una caja por correo. Está, eso seguro. Pero no pone nad
 
    También vale el valor por defecto del capítulo 4: `nombre = "quien seas"`.
 2. El volumen, con `??`: un 0 es «en silencio», y hay que respetarlo. El apodo, con `||`: si está vacío, llega `""`, y ahí **sí** queremos el repuesto. `??` dejaría el texto vacío.
-3. `5`, `0`, `"nada"` y `false`. `??` solo se fija en si falta: `0` y `false` están.
+3. `5`, `0`, `"nada"` y `false`. `??` solo se fija en si falta: `0` y `false` están. Si las pegas en el editor, TypeScript las subraya: el valor de la izquierda está escrito ahí mismo, y ya sabe qué va a salir. Con una variable no protestaría.
 4. `c.delegado?.correo ?? "sin correo"`.
 
 ::::{div}

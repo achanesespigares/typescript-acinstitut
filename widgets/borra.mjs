@@ -37,7 +37,7 @@ function monta(D, C, el) {
   }
   function pinta() {
     const fin = k === ULT; q(".bo-narr").innerHTML = md((C.notas || [])[k] || "");
-    q(".bo-escena").innerHTML = '<div class="bo-caja"><div class="bo-barra' + (fin ? "" : " vino") + '"><span>' + (fin ? "Lo que se ejecuta: JavaScript" : esc(D.programa)) + "</span><span>" + (fin ? "borradas " + letras + " letras de " + total : "en color, los tipos") + '</span></div><pre class="bo-cod" tabindex="0">' + codigo() + '</pre><div class="bo-sal"><h6>Lo que escribe</h6>' + D.escribe.map(x => '<p class="' + (fin ? "" : "aun") + '">' + esc(x) + "</p>").join("") + "</div></div>";
+    q(".bo-escena").innerHTML = '<div class="bo-caja"><div class="bo-barra' + (fin ? "" : " vino") + '"><span>' + (fin ? "Lo que se ejecuta: JavaScript" : esc(D.programa)) + "</span><span>" + (fin ? "borrados " + letras + " caracteres de " + total : "en color, los tipos") + '</span></div><pre class="bo-cod" tabindex="0">' + codigo() + '</pre><div class="bo-sal"><h6>Lo que escribe</h6>' + D.escribe.map(x => '<p class="' + (fin ? "" : "aun") + '">' + esc(x) + "</p>").join("") + "</div></div>";
     q(".bo-cuenta").textContent = "Paso " + (k + 1) + " de " + (ULT + 1); q(".bo-atras").disabled = k === 0; q(".bo-sigue").disabled = fin; MEMO.set(C.archivo, k);
     const cod = q(".bo-cod"), cae = cod.querySelector(".cae"); if (cae && cae.offsetLeft + cae.offsetWidth > cod.clientWidth) cod.scrollLeft = cae.offsetLeft - 40;
   }
