@@ -11,7 +11,7 @@ subtitle: What if it isn't there?
 
 A registration form says: “Guardian's phone number (if you have one)”.
 
-Many forms come in with that space blank. They haven't been filled in wrong. But whoever is going to call has to check first whether there's a number.
+Many forms come in with that space blank. They haven't been filled out wrong. But whoever is going to call has to check first whether there's a number.
 
 ## The question
 
