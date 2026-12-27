@@ -9,9 +9,9 @@ subtitle: How do you say “the same thing that went in”?
 
 ## Starting point
 
-The cloakroom of a theater. You leave a coat and they give you back a coat. You leave an umbrella and they give you back an umbrella.
+The coat check at a theater. You leave a coat and they give you back a coat. You leave an umbrella and they give you back an umbrella.
 
-The cloakroom knows nothing about coats or umbrellas. It only promises one thing: **what went in is what comes out**.
+The coat check knows nothing about coats or umbrellas. It only promises one thing: **what went in is what comes out**.
 
 ## The question
 
@@ -23,7 +23,7 @@ What does the sign say, if we don't know what people are going to bring us?
 
 You leave a **blank with a name**. It's usually called `T`, for *type*.
 
-| In the cloakroom | In TypeScript |
+| At the coat check | In TypeScript |
 |---|---|
 | “Whatever you bring…” | `<T>` |
 | “…a rack full of it…” | `list: T[]` |
@@ -50,7 +50,7 @@ We give it a list of names. What type does the compiler think the first one is?
 {"archivo":"datos/lecturas/10-generics-1.json","titulo":"In goes a string, out comes an unknown","etiqueta":"1 · Without a blank","idea":"We only follow `student`.","variables":["student"],"todo":true,"conError":true,
 "notas":{"1":"It accepts any list. And it promises… something.","2":"It knows it's a list, and nothing else.","5":"Strings go in. We know it, and the compiler knows it.","6":"But `student` came out as `unknown`. It got lost along the way."},
 "traduce":"`student` is an unknown. You have to ask before you use it.",
-"corre":{"1":"The function is learned.","5":"It's given the list.","2":"It returns the first one.","6":"It's a string, of course it is.","0":"It worked. But the sign said so little that the compiler couldn't trust it."}}
+"corre":{"1":"The function is defined.","5":"It's given the list.","2":"It returns the first one.","6":"It's a string, of course it is.","0":"It worked. But the sign said so little that the compiler couldn't trust it."}}
 ```
 
 ### 2 · A blank with a name
@@ -75,7 +75,7 @@ There are three calls. Turn on “Prediction” and say what each one returns.
 
 We didn't write `T` in any of the calls. The compiler **infers** it from what you give it.
 
-The `| undefined` is there because of the empty list. It's the sincerity we were missing from `grades[9]` in chapter 3.
+The `| undefined` is there because of the empty list. It's the honesty we were missing from `grades[9]` in chapter 3.
 
 ### 3 · Two blanks
 
@@ -130,9 +130,9 @@ Types can have blanks too. Remember tagged unions? This one works for anything t
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/10-generics-5.json","titulo":"Right or wrong","etiqueta":"5 · Result<T>","idea":"In `Result<number>`, the blank is filled in with `number`.","variables":["r"],
+{"archivo":"datos/lecturas/10-generics-5.json","titulo":"It worked or it didn't","etiqueta":"5 · Result<T>","idea":"In `Result<number>`, the blank is filled in with `number`.","variables":["r"],
 "notas":{"12":"Two possibilities: it went well and there's a number, or it went badly and there's a reason.","13":"It went well. `value` is a `number`: that's where the `T` ended up.","15":"It went badly. There's a `reason`, and there's no `value`."},
-"corre":{"1":"The `type` does nothing while running.","3":"The function is learned.","11":"`\"7,5\"` is read.","4":"The comma is changed to a point, and it's converted.","5":"Did a number come out?","8":"Yes. It goes inside the result.","12":"Did it go well?","13":"1 is added to it, without fear."}}
+"corre":{"1":"The `type` does nothing when the program runs.","3":"The function is defined.","11":"`\"7,5\"` is read.","4":"The comma is changed to a point, and it's converted.","5":"Did a number come out?","8":"Yes. It goes inside the result.","12":"Did it go well?","13":"1 is added to it, without fear."}}
 ```
 
 `Result<Student>` or `Result<string[]>` would work just as well. You write it once.
@@ -146,7 +146,7 @@ In fact, you've been using a type with a blank since chapter 3: `string[]` is an
 A blank is for **connecting** two places: what goes in and what comes out, or two things that go in. If `T` appears only once, it doesn't connect anything:
 
 ```typescript
-function print<T>(x: T): void {
+function show<T>(x: T): void {
   console.log(x);
 }
 ```
@@ -154,7 +154,7 @@ function print<T>(x: T): void {
 This is the same, and it's easier to read:
 
 ```typescript
-function print(x: unknown): void {
+function show(x: unknown): void {
   console.log(x);
 }
 ```
@@ -169,7 +169,7 @@ Count how many times the letter appears. If it's one, it isn't needed.
 | A blank | `function first<T>(list: T[])` | `def first[T](items: list[T])` | `fn first<T>(items: &[T])` |
 | With a condition | `<T extends { grade: number }>` | `[T: HasGrade]` | `<T: HasGrade>` |
 | The condition is | A shape: that it has that field | A class or a protocol | A *trait*, and you have to declare it |
-| While running | The blank doesn't exist | The blank does nothing | One function is built for each type |
+| When the program runs | The blank doesn't exist | The blank does nothing | One function is built for each type |
 :::
 
 ## Connections
@@ -206,7 +206,7 @@ We can write three types that are almost the same. The day `Student` gains a fie
 
 ::::{div}
 :class: afondo
-5. **A type with a blank.** Write `Page<T>`: a list of `T`, the page number and how many there are in total. Use it for a page of strings.
+5. **A type with a blank.** Write `Page<T>`: a list of `T`, the page number and how many pages there are in total. Use it for a page of strings.
 ::::
 
 ## Answers

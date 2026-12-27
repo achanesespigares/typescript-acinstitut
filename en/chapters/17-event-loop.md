@@ -33,7 +33,7 @@ In what order?
 | “Oh, and some bandages” | The **microtasks**: whatever follows an `await` or a `then` |
 | “Next!” | The **event loop** |
 
-The whole rule fits in one sentence: **finish what you have in hand, empty the microtasks and call the next task.** And start over.
+The whole rule fits in one sentence: **finish what you're doing, empty the microtask queue and call the next task.** And start over.
 
 ## Building it
 
@@ -50,11 +50,11 @@ Three messages. In what order? Turn on “Prediction” and say it yourself.
 ```
 
 ```{anywidget} ../widgets/turnos.mjs
-{"archivo":"datos/turnos/17-event-loop-1.json","vista":"colas","titulo":"Take a number","etiqueta":"1 · setTimeout","idea":"Look at who's in the queue while the program carries on.","rotulos":["The setTimeout callback"],
+{"archivo":"datos/turnos/17-event-loop-1.json","vista":"colas","titulo":"Take a number","etiqueta":"1 · setTimeout","idea":"Look at who's in the queue while the program keeps going.","rotulos":["The setTimeout callback"],
 "notas":["The program starts.",
 "The callback takes a number and joins the queue. Even if it's zero milliseconds, **it doesn't run here**.",
-"The program carries on. It's being served, and nobody interrupts it.",
-"It has finished. Now, yes: “next!”.",
+"The program keeps going. It's being served, and nobody interrupts it.",
+"It has finished. Now it's time: “next!”.",
 "There's nobody left."]}
 ```
 
@@ -73,14 +73,14 @@ Now there's a bit of everything: a task, a microtask and a promise that's alread
 "notas":["A task takes a number.",
 "A microtask goes to the other queue.",
 "And so does a `then` on a fulfilled promise: it's a microtask.",
-"First of all, finish what's in hand.",
-"Before calling the next number, the microtasks are emptied. In order of arrival.",
+"First of all, finish what you're doing.",
+"Before calling the next number, the microtask queue is emptied. In order of arrival.",
 "The other one.",
-"Now, yes: the task. It got in line first, and it comes out **last**.",
+"Now it's the task's turn. It got in line first, and it comes out **last**.",
 "Nobody else."]}
 ```
 
-The microtasks are emptied **completely**. If one adds another, that one also goes before the next task.
+The microtask queue is emptied **completely**. If one adds another, that one also goes before the next task.
 
 ### 3 · What an await really does
 
@@ -105,14 +105,14 @@ The promise `nothing` is already fulfilled: there's nothing to wait for. Does pu
 "Water, table and pasta."]}
 ```
 
-That's why `await` doesn't block the page: while one function waits, the others are attended to.
+That's why `await` doesn't block the page: while one function waits, the others get their turn.
 
 ### 4 · The pharmacist who won't let go
 
 `count(500)` goes around and around for half a second, without stopping. Someone clicks a button at 100 ms.
 
 :::{tip} Predict
-When is the button attended to?
+When does the button get its turn?
 :::
 
 ```{literalinclude} ../programs/17-event-loop-4.ts
@@ -126,7 +126,7 @@ When is the button attended to?
 "Until when? Until 500 ms.",
 "And it starts going around. There's no `await`: it **doesn't let go** of its turn.",
 "It finished at 500. The button was clicked at 100, and it's been waiting for 400 ms.",
-"At last it's attended to.",
+"At last, it gets its turn.",
 "On a web page, during that half second you can't click, or type, or scroll."]}
 ```
 
@@ -159,7 +159,7 @@ If the order matters, **write it down**: put in an `await`. If your program only
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/planificador","texto":"Go's scheduler, which does share things out among several cores."},
+{"libro":"go","ruta":"/capitulos/planificador","texto":"Go's scheduler, which does spread the work across several cores."},
 {"libro":"go","ruta":"/capitulos/carreras","texto":"What can go wrong when several are working at once."},
 {"libro":"c","ruta":"/capitulos/listas","texto":"A queue on the inside, with pointers."}
 ]}
@@ -182,17 +182,17 @@ But all our programs fit on one screen. A real project has a hundred files, a pa
    console.log("D");
    ```
 
-2. **Two timers.** One at 10 ms and another at 0 ms, set in that order. Which one comes out first? And if both are at 0?
+2. **Two timers.** One at 10 ms and another at 0 ms, set in that order. Which one comes out first? What if both are at 0?
 
 3. **Does it freeze the page?** Say which ones do: waiting three seconds for a server with `await`; sorting an enormous list; a `while (true) {}`; a ten-second `setTimeout`.
 
-4. **Splitting the work.** `count(500)` blocks. Write an `async` function that does the same in five pieces of 100, and lets go of its turn between one and the next. Why doesn't it work to let go with `await Promise.resolve()`?
+4. **Splitting the work.** `count(500)` blocks. Write an `async` function that does the same in five pieces of 100, and lets go of its turn between one and the next. Why won't it work to use `await Promise.resolve()` to let go?
 
 ## Answers
 
 1. A, D, C, B. First the program, then the microtask, and finally the task.
 2. The one at 0 comes out first, even though it was set later: what counts is when it's due. If both are at 0, in order of arrival.
-3. The second and the third. In the other two you're **waiting**, and the turn is free. The third one, besides, never ends.
+3. The second and the third. In the other two you're **waiting**, and the turn is free. And the third one never ends.
 4. With a promise that's fulfilled in a `setTimeout`:
 
    ```typescript

@@ -42,9 +42,9 @@ Turn them all off. How many bugs does the compiler see? Then turn them on one at
 "dice":{"strict":"The main one. No hidden `any`s and no unchecked gaps. **It's already on.**",
 "noUncheckedIndexedAccess":"It doesn't trust lists: `grades[0]` may not be there.",
 "exactOptionalPropertyTypes":"With `?`, a field may be missing. But it can't be there **and** be `undefined`.",
-"noImplicitReturns":"If one path returns something, they all do.",
+"noImplicitReturns":"If one path returns something, they all have to.",
 "noUnusedLocals":"It points out what you've written and don't use."},
-"explica":{"7006":"You haven't said what `name` is. Without that it would be an `any`, and it would stop looking.","2322:18":"`guardian` says it's a string, and it is `null`.","2322:6":"The list may be empty. Then there's no number to return.","2375":"`nickname` may not be there. What it can't do is be there and be `undefined`.","7030":"With size L it returns 12. With the others, nothing.","6133":"`vat` is written down and not used. Did you forget to add it?"}}
+"explica":{"7006":"You haven't said what `name` is. Without that it would be an `any`, and the compiler would stop looking.","2322:18":"`guardian` says it's a string, and it is `null`.","2322:6":"The list may be empty. Then there's no number to return.","2375":"`nickname` may not be there. What it can't do is be there and be `undefined`.","7030":"With size L it returns 12. With the others, nothing.","6133":"`vat` is written down and not used. Did you forget to add it?"}}
 ```
 
 Try this: leave `noUncheckedIndexedAccess` on and turn off `strict`. The error on line 6 disappears. Without `strict`, the compiler doesn't even tell “a number” from “a number or nothing”, so it has no way of warning you. **Some options lean on others.**
@@ -59,7 +59,7 @@ Try this: leave `noUncheckedIndexedAccess` on and turn off `strict`. The error o
 | `noUnusedLocals` | It's a matter of taste. It's annoying while you write; many people leave it to a separate tool |
 | `exactOptionalPropertyTypes` | If you can afford it. Some libraries aren't ready for it |
 
-In chapter 3 you were thinking about what you gain and what you lose with `noUncheckedIndexedAccess`. If you create a project with `npx tsc --init`, it's already on.
+In chapter 3 you thought about what you gain and what you lose with `noUncheckedIndexedAccess`. If you create a project with `npx tsc --init`, it's already on.
 
 ### 3 · To get started
 
@@ -116,7 +116,7 @@ The step that changes a project is having this run **by itself**, every time som
 
 Nobody moves a thousand files from JavaScript to TypeScript in one afternoon. You can go little by little:
 
-1. **One file.** Write `// @ts-check` on the first line of a `.js`. The compiler looks at it, without changing anything else.
+1. **One file.** Write `// @ts-check` on the first line of a `.js`. The compiler looks at it, right in your editor, without changing anything else.
 2. **With hints.** In JavaScript, types can go in a comment:
 
    ```javascript
@@ -131,7 +131,7 @@ Nobody moves a thousand files from JavaScript to TypeScript in one afternoon. Yo
 
    Here it already warns you: a string isn't a number.
 3. **The mix.** With `allowJs`, `.js` and `.ts` files live side by side. Start by moving the ones that don't depend on anyone: the ones at the bottom of the drawing in chapter 18.
-4. **Tightening.** If `strict` gives five hundred errors, turn it off, and turn it on folder by folder. What matters is that the number **goes down**, and that what's new is born strict.
+4. **Tightening.** If `strict` gives five hundred errors, turn it off, and turn it on folder by folder. What matters is that the number **goes down**, and that new code is strict from day one.
 
 ### 6 · Silencing a warning
 
@@ -159,7 +159,7 @@ And write down the reason. Whoever reads it a year from now won't know why. It w
 
 ## Connections
 
-- It's choosing the axioms. With fewer, you can “prove” that almost anything is fine. With more, some things no longer get through, and what does get through is worth more.
+- It's like choosing your axioms. With fewer, you can “prove” that almost anything is fine. With more, some things no longer get through, and what does get through is worth more.
 - An error that shows up as you type costs a minute. The same error in a customer's hands costs an afternoon. The switches move errors **to the left**, where they're cheap.
 
 ```{anywidget} ../widgets/hilo.mjs

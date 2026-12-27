@@ -44,7 +44,7 @@ VAT, the sales tax in Spain, is usually 21%. Usually.
 "3":"`extra` comes from a calculation: another number.",
 "6":"A call with one value. Fine.","7":"And another with two. Fine too.","0":"Both of them do what the sign says."},
 "corre":{
-"1":"Here the function is only learned.","6":"First call: just the base.","7":"Second one: the tax on bread is 4%.",
+"1":"Here the function is only defined.","6":"First call: just the base.","7":"Second one: the tax on bread is 4%.",
 "2":["Nobody has mentioned the VAT: 21.","This time, 4."],"3":["21% of 100 is 21.","4% of 100 is 4."]}}
 ```
 
@@ -74,8 +74,8 @@ Is there any case where it doesn't return anything?
 {"archivo":"datos/lecturas/04-functions-2.json","titulo":"A path with no way out","etiqueta":"2 · The promise","idea":"What's underlined is the promise: `number`.","todo":true,"conError":true,
 "notas":{"1":"It promises to return a number. The compiler goes down every path to see whether that's true."},
 "corre":{
-"1":"Here the function is only learned.","9":"It looks for Eva, who isn't there.",
-"2":"The loop starts.","3":["Place 0: it's Ana.","Place 1: it's Leo. And there are no more."],
+"1":"Here the function is only defined.","9":"It looks for Eva, who isn't there.",
+"2":"The loop starts.","3":["Position 0: it's Ana.","Position 1: it's Leo. And there are no more."],
 "0":"The function got to the end without saying anything, and that's `undefined`."},
 "traduce":"There's a path that gets to the end without any `return`, and you promised to always return a number."}
 ```
@@ -112,10 +112,10 @@ Nobody has given `n` a type. Will the compiler know it?
 "corre":{
 "1":"Three grades.","2":"`map` starts.",
 "3":["The first one: 9. It returns 10.","The second one: 4. It returns 5.","The third one: 7. It returns 8."],
-"5":"All three are done. Now, `filter`: the ones that reach 5.","6":"Of the original ones, only the 9 and the 7."}}
+"5":"All three are done. Now, `filter`: the ones that are 5 or higher.","6":"Of the original ones, only the 9 and the 7."}}
 ```
 
-`(n) => n >= 5` is the short form: it takes `n` and returns whether it reaches 5. With no braces, no `return` is needed.
+`(n) => n >= 5` is the short form: it takes `n` and returns whether it's 5 or higher. With no braces, no `return` is needed.
 
 The loops from the previous chapter can be written like this:
 
@@ -145,11 +145,11 @@ In `map` we handed over a function the way you'd hand over a number. Your own fu
 "7":"Here it's given a function written on the spot.",
 "8":"`n` is a `number`: the sign on `repeat` says so.","0":"Everything fits."},
 "corre":{
-"1":"Here the function is only learned.","7":"It's called, with a 3 and a function.","2":"The loop starts.",
+"1":"Here the function is only defined.","7":"It's called, with a 3 and a function.","2":"The loop starts.",
 "3":["Pass 1: it calls `action`.","Pass 2.","Pass 3."],"8":["And here what we gave it runs.","Again.","And the last one."]}}
 ```
 
-On a web page this is daily bread: “when someone clicks this button, do this”. “This” is a function.
+On a web page this happens all the time: “when someone clicks this button, do this”. “This” is a function.
 ::::
 
 :::{admonition} The same idea in three languages

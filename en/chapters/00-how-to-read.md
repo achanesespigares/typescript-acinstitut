@@ -5,7 +5,7 @@ subtitle: What you need and what you're going to see
 
 ## Who it's for
 
-For you, if you have written a program or two and want to make pages or tools that don't break at the first touch. Knowing what a variable, an `if`, a loop and a function are is enough. If you don't, start with the [Python book](https://python.antonychanes.com/en/).
+For you, if you have written a program or two and want to make pages or tools that don't break the first time someone uses them. If you know what a variable, an `if`, a loop and a function are, that's enough. If not, start with the [Python book](https://python.antonychanes.com/en/).
 
 ## What TypeScript is
 
@@ -20,14 +20,14 @@ This book shows **what the compiler knows** at every line.
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/06-narrowing-3.json","titulo":"A program, line by line","etiqueta":"Try it","idea":"You don't have to understand it yet: it comes from chapter 6. Just look at how it works.",
 "notas":{
-"2":"The highlighted line is the one the compiler is reading. On the other side, what it knows: each **tile** is something the data could be.",
+"2":"The highlighted line is the one the compiler is reading. Next to it, what it knows: each **tile** is something the data could be.",
 "3":"A fallen tile is something that, at this line, is no longer possible.",
 "5":"At another line, it knows something else.",
 "6":"The “Prediction” button lets you tap the tiles before you see the answer.",
 "8":"And “The program runs” shows what really happens when it runs, with its values."}}
 ```
 
-They don't work anything out for themselves. They show what the TypeScript 7.1 compiler answered when we asked it, and what Node did when it ran that same program.
+They don't calculate anything on their own. They show what the TypeScript 7.1 compiler answered when we asked it, and what Node did when it ran that same program.
 
 ## The two routes
 

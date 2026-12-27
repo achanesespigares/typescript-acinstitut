@@ -9,7 +9,7 @@ subtitle: What if it doesn't fit in one file?
 
 ## Starting point
 
-In a tidy kitchen every drawer has its own things: the cutlery, the dish towels, the spices.
+In a tidy kitchen every drawer has its own things: the silverware, the dish towels, the spices.
 
 You don't empty all the drawers to fry an egg. You open the one you need and take **one** thing.
 
@@ -76,7 +76,7 @@ import { z } from "zod";                       // installed with npm install zod
 import { average } from "./grades.ts";         // yours
 ```
 
-What you install is noted down in `package.json`. The exact versions go in `package-lock.json`. Keep both with your project: with them, someone else types `npm ci` and has **the same** as you.
+What you install is listed in `package.json`. The exact versions go in `package-lock.json`. Keep both with your project: with them, someone else types `npm ci` and has **the same** as you.
 
 ### 3 · Taking a type
 
@@ -86,7 +86,7 @@ What you install is noted down in `package.json`. The exact versions go in `pack
 import { average, type Student } from "./grades.ts";
 ```
 
-That `type` tells Node: “erase this too”. Without it, Node looks for `Student` while running, and it isn't there:
+That `type` tells Node: “erase this too”. Without it, Node looks for `Student` when the program runs, and it isn't there:
 
 ```text
 SyntaxError: The requested module './grades.ts' does not provide an export named 'Student'
@@ -124,7 +124,7 @@ And don't be in a hurry. Start with one file. When you have trouble finding some
 
 The fix is hardly ever to change the order. It's to take what they share, `currency`, out into a third drawer that both of them take it from.
 
-A circle made only of **types** does no harm: while running, those arrows don't exist.
+A circle made only of **types** does no harm: when the program runs, those arrows don't exist.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -158,7 +158,7 @@ People don't use black windows. They use buttons.
 
 ## Exercises
 
-1. **Who goes first?** `a.ts` imports `b.ts` and `c.ts`, in that order. `b.ts` imports `d.ts`. `c.ts`, nobody. In what order do they run?
+1. **Who goes first?** `a.ts` imports `b.ts` and `c.ts`, in that order. `b.ts` imports `d.ts`. `c.ts` doesn't import anyone. In what order do they run?
 
 2. **What's missing?** `import { round } from "numbers";`, when `numbers.ts` is in the same folder.
 
@@ -170,5 +170,5 @@ People don't use black windows. They use buttons.
 
 1. `d`, `b`, `c` and `a`. To get to `a` you need `b`, and to get to `b` you need `d`.
 2. The `./` and the `.ts`: `"./numbers.ts"`. As it stands, it looks for something installed that's called `numbers`.
-3. Only on `Student`: `import { type Student, average } from "./grades.ts"`. `average` exists while running.
+3. Only on `Student`: `import { type Student, average } from "./grades.ts"`. `average` exists when the program runs.
 4. One way is three. The math: `Product`, `priceWithVat` and `total`. The boundary: `readOrder`. And what people see: `drawButton` and `drawCart`. There are others. Notice that the math doesn't need to know anything about buttons, and that's going to come in very handy in chapter 20.

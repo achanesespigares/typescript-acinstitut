@@ -9,9 +9,9 @@ subtitle: What does the card have to include?
 
 ## Starting point
 
-On the first day of class, every student fills in a card: name, year, phone number. All the cards are the same; what changes is what gets written on them.
+On the first day of class, every student fills out a card: name, grade level, phone number. All the cards are the same; what changes is what gets written on them.
 
-If the phone number is missing, the school office gives it back to you. Nobody has to make a call and discover the gap a month later.
+If the phone number is missing, the school office gives the card back to you. Nobody has to make a call and discover the gap a month later.
 
 ## The question
 
@@ -22,7 +22,7 @@ A program is full of cards: students, products, messages. How do we say what eac
 | In the school office | In TypeScript |
 |---|---|
 | The blank card | `type Student = { … }` |
-| A card that's been filled in | An **object** |
+| A card that's been filled out | An **object** |
 | A blank to fill in | A field, with its type |
 | The folder with all of them | A **list**: `Student[]` |
 | The office | The compiler |
@@ -36,10 +36,10 @@ A program is full of cards: students, products, messages. How do we say what eac
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/03-objects-1.json","titulo":"A card, filled in","etiqueta":"1 · type","idea":"`Student` is a type we made up ourselves.","todo":true,
+{"archivo":"datos/lecturas/03-objects-1.json","titulo":"A card, filled out","etiqueta":"1 · type","idea":"`Student` is a type we made up ourselves.","todo":true,
 "notas":{
 "1":"No student is created here. It only says **what they are like**.",
-"3":"A card is filled in and checked against the blank one.",
+"3":"A card is filled out and checked against the blank one.",
 "4":"`ana` is a `Student`: it has `name` and `grade`, and nothing else.",
 "5":"You can change what's **inside** even if it's `const`. What you can't do is swap `ana` for another card.",
 "0":"All in order."},
@@ -94,18 +94,18 @@ There are four grades. What type will the compiler say `grades[9]` has? And what
 "2":"It's a list of numbers: `number[]`. A `push(\"8\")`, in quotes, wouldn't compile.",
 "3":"It's still `number[]`. The compiler doesn't keep count of how many there are.",
 "4":"What comes out of a list of numbers is a number.",
-"5":"So does `tenth`: `number`. And here the compiler **is wrong**.",
+"5":"So is `tenth`: `number`. And here the compiler **is wrong**.",
 "0":"It hasn't seen anything odd."},
-"corre":{"2":"Three grades.","3":"Now there are four.","4":"Place 0 is the first one: 9.","5":"There's nothing in place 9: `undefined`.","0":"The type said `number`, and there was nothing."}}
+"corre":{"2":"Three grades.","3":"Now there are four.","4":"Position 0 is the first one: 9.","5":"There's nothing at position 9: `undefined`.","0":"The type said `number`, and there was nothing."}}
 ```
 
 It's a small lie, told on purpose. If it were suspicious, you'd have to ask every time you take something out of a list, even when it's obviously there.
 
-So this part is up to you: before you trust a place, look at `grades.length`. Or better, go through the whole list, and then you'll never run off the end.
+So this part is up to you: before you trust a position, look at `grades.length`. Or better, go through the whole list, and then you'll never run off the end.
 
 ### 4 · A folder of cards
 
-The two ideas together: a list of students. (Grades in this book go from zero to ten, as in Spain, and five is a pass.)
+The two ideas together: a list of students. (Grades in this book go from zero to ten, as in Spain, and five is a passing grade.)
 
 ```{literalinclude} ../programs/03-objects-4.ts
 :language: typescript
@@ -120,7 +120,7 @@ The two ideas together: a list of students. (Grades in this book go from zero to
 "8":"If the list is made of students, each `student` is a `Student`. We didn't say that either.",
 "9":"And that's how it knows there's a `name`.",
 "0":"`student` belonged to the loop, and it's gone along with it."},
-"corre":{"1":"Types are erased.","3":"Two cards.","7":"It starts going through them.","8":["Ana has a 9. It doesn't go in.","Leo has a 4. It goes in."],"9":"Time to review with Leo."}}
+"corre":{"1":"Types are erased.","3":"Two cards.","7":"It starts going through them.","8":["Ana has a 9. The condition is false: skip it.","Leo has a 4. The condition is true: in we go."],"9":"Time to review with Leo."}}
 ```
 
 ::::{div}
@@ -164,7 +164,7 @@ const pair: [string, number] = ["Ana", 9];
 |---|---|---|---|
 | The blank card | `type Student = { … }` | `@dataclass` | `struct Student { … }` |
 | A list of cards | `Student[]` | `list[Student]` | `Vec<Student>` |
-| Asking for a place that doesn't exist | `undefined`, without a warning | Error while running | It stops while running |
+| Asking for a position that doesn't exist | `undefined`, without a warning | Error when it runs | It stops when it runs |
 | `other = ana` | The same object | The same object | You hand it over: `ana` is no longer valid |
 :::
 

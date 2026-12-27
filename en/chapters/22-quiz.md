@@ -19,7 +19,7 @@ We want a page that asks questions, says whether you got them right and counts t
 
 ## The idea
 
-With **the types**. First you write down what there is. The code comes later, and almost lets itself be led.
+With **the types**. First you write down what there is. The code comes later, and almost writes itself.
 
 | On the table | In the project | File |
 |---|---|---|
@@ -72,7 +72,7 @@ This is the **real** quiz, with its rules. Play, and look at where you are on th
 
 When you get to the end, press one of the actions at the bottom. The page goes back to that moment.
 
-We didn't program that: **it comes for free**. Since `next` never changes a state, the earlier ones are still whole. It's the **copy** from chapter 3, and not another name for the same card.
+We didn't program that: **it comes for free**. Since `next` never changes a state, the earlier ones are still intact. It's the **copy** from chapter 3, and not another name for the same card.
 
 ### 4 · The cards
 
@@ -82,7 +82,7 @@ The questions go in a separate file. Whoever writes them doesn't have to know ho
 :language: json
 ```
 
-`right` is the place of the answer in the list. You count from 0.
+`right` is the position of the answer in the list. You count from 0.
 
 That file is **from outside**: there could be anything in it. So it goes through the boundary, as in chapter 15:
 
@@ -190,7 +190,7 @@ Elm is a small language, just for web pages. It made this way of organizing them
 ## Connections
 
 - The map is an **automaton**: some states, and some arrows with names. A traffic light, an elevator and an ATM are the same thing.
-- `next` is a function $f : E \times A \to E$. Playing is applying it many times, as in a recursive sequence: $e_{n+1} = f(e_n, a_n)$.
+- `next` is a function $f : S \times A \to S$. Playing is applying it many times, as in a recursive sequence: $s_{n+1} = f(s_n, a_n)$.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[

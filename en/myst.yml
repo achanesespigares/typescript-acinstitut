@@ -29,7 +29,7 @@ project:
         - file: chapters/07-tags.md
         - file: chapters/08-missing.md
         - file: chapters/09-unknown.md
-    - title: Part III · Types that are worked out
+    - title: Part III · Types that are computed
       children:
         - file: chapters/10-generics.md
         - file: chapters/11-derived.md

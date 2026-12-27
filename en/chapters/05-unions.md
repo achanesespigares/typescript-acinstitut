@@ -52,7 +52,7 @@ On line 7, which sizes can still arrive?
 "5":"You only get in here with the `\"L\"`.",
 "7":"The `\"L\"` already left through line 5. Two remain."},
 "corre":{
-"1":"A `type` is only for the compiler. While running it does nothing.","3":"Here the function is only learned.",
+"1":"A `type` is only for the compiler. When the program runs, it does nothing.","3":"Here the function is only defined.",
 "10":"First call, with the `\"M\"`.","11":"Second one, with the `\"L\"`.",
 "4":["The `\"M\"` has arrived. Is it the L? No.","The `\"L\"` has arrived. Is it the L? Yes: it goes in."],
 "5":"The L costs 12.","7":"The others, 10."}}
@@ -76,7 +76,7 @@ We ask for an XL. If the program ever got to run, how much would it charge?
 {"archivo":"datos/lecturas/05-unions-2.json","titulo":"We don't have that one","etiqueta":"2 · Off the list","idea":"First, what the compiler says. Then, “The program runs”: what would have happened without it.","todo":true,"conError":true,
 "notas":{"1":"The three sizes there are.","3":"The function asks for one of those three.","4":"Inside, three tiles.","5":"The L.","7":"The S or the M.","10":"Someone asks for an `\"XL\"`. Is it on the list?"},
 "traduce":"`\"XL\"` isn't any of the sizes. You can't pass it here.",
-"corre":{"1":"While running, the `type` does nothing.","3":"The function is learned.","10":"Someone asks for an `\"XL\"`. Nobody stops them.",
+"corre":{"1":"When the program runs, the `type` does nothing.","3":"The function is defined.","10":"Someone asks for an `\"XL\"`. Nobody stops them.",
 "4":"Look at the tiles: it's **none** of the three. Is it the L? No.",
 "7":"Since it isn't the L, it goes out this way.","0":"It has charged €10 for a T-shirt that doesn't exist."}}
 ```
@@ -96,13 +96,13 @@ Now we know how to write that promise:
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/05-unions-3.json","titulo":"It may not be there","etiqueta":"3 · number | undefined","idea":"We only follow `where`, which stores the answer.","variables":["where"],"todo":true,
 "notas":{
-"1":"The sign says so: a number, or `undefined`.","2":"It looks at the list, one by one.","3":"Is it this one?","4":"A number: promise kept.","7":"`undefined`: promise kept too.",
+"1":"The sign says so: a number, or `undefined`.","2":"It goes through the list, one name at a time.","3":"Is it this one?","4":"A number: promise kept.","7":"`undefined`: promise kept too.",
 "10":"It asks for Leo.",
 "11":"`where` can be either of the two. Whoever calls is **forced** to think about “it isn't there”.",
 "12":"The question has been asked: it's a number, and you can add 1 to it.",
 "0":"Outside the `if`, there are two again."},
 "corre":{
-"1":"The function is learned.","10":"It looks for Leo.","2":"It starts at the beginning of the list.",
+"1":"The function is defined.","10":"It looks for Leo.","2":"It starts at the beginning of the list.",
 "3":["Is `\"Ana\"` Leo? No.","Is `\"Leo\"` Leo? Yes."],"4":"It's in position 1, counting from 0.",
 "11":"`where` is 1. It isn't `undefined`: it goes in.","12":"1 is added, to count the way people do.","0":"Leo is second."}}
 ```
@@ -126,8 +126,8 @@ This compiles. But does `"Ana"` give the same as `["Ana"]`?
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/05-unions-4.json","titulo":"The same word","etiqueta":"4 · What they share","idea":"Both tiles have `length`. It doesn't mean the same thing in each one.",
 "notas":{"2":"A string or a list: both have `length`. No need to ask."},
-"corre":{"1":"The function is learned.","5":"With a string.","6":"With a list of just one string.",
-"2":["In a string, `length` is the **letters**: 3.","In a list, `length` is the **elements**: 1."]}}
+"corre":{"1":"The function is defined.","5":"With a string.","6":"With a list of just one string.",
+"2":["In a string, `length` counts the **letters**: 3.","In a list, `length` counts the **elements**: 1."]}}
 ```
 
 The compiler accepts it because both of them have that piece. Whether it means the same thing is up to you.
@@ -150,9 +150,9 @@ This looks like it has to work. And it doesn't compile:
 "traduce":"You can't pass just any string where a size is asked for."}
 ```
 
-The fields of an object can be changed. On the next line you could write `order.size = "hello"`. That's why the compiler notes down `string`, and not `"M"`.
+The fields of an object can be changed. On the next line you could write `order.size = "hello"`. That's why the compiler writes down `string`, and not `"M"`.
 
-With a constant on its own, `const size = "M"`, it does note down `"M"`: that one won't change anymore.
+With a constant on its own, `const size = "M"`, it does write down `"M"`: that one won't change anymore.
 
 Two ways to fix it:
 
@@ -169,7 +169,7 @@ The first one is usually better. If you get the size wrong, the error shows up r
 | A closed list | `"S" \| "M" \| "L"` | `Literal["S", "M", "L"]` | `enum Size { S, M, L }` |
 | A number or nothing | `number \| undefined` | `int \| None` | `Option<usize>` |
 | Who keeps watch? | `tsc`, beforehand | `mypy` or `pyright`, if you install them | The compiler, beforehand |
-| Does it exist while running? | No: it's an ordinary string | No: it's an ordinary string | Yes, it's a value of its own |
+| Does it exist when the program runs? | No: it's an ordinary string | No: it's an ordinary string | Yes, it's a value of its own |
 :::
 
 ## Connections
@@ -228,7 +228,7 @@ You have to know which one it is. You have to ask.
    }
    ```
 
-2. `a` and `c`, yes. `b`, no: 7 isn't on the list. Neither does `d`: `c` is any old number, even if today it happens to be 6. A die roll is a number; a number isn't always a die roll.
+2. `a` and `c`, yes. `b`, no: 7 isn't on the list. `d`, no as well: `c` could be any number, even if today it happens to be 6. A die roll is a number; a number isn't always a die roll.
 3. The sign says `number | undefined`:
 
    ```typescript

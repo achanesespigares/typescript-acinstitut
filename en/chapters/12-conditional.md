@@ -15,7 +15,7 @@ You can leave this chapter for a second reading. You'll use it more for **readin
 
 A machine sorts oranges. It has a single rule: “does it fit through this hole? Into the juice. No? Into the box”.
 
-You tip in a whole sack. The machine looks at them **one at a time**.
+You dump in a whole sack. The machine looks at them **one at a time**.
 
 ## The question
 
@@ -58,7 +58,7 @@ Turn on “Prediction”. What comes out with each of the four?
 "fin":"The ones that are left are put together. A union with `never` adds nothing, so they **disappear**."}}
 ```
 
-This is the good thing about `never` that we left pending in chapter 9: in a union, it's the way to **erase**.
+Here's what makes `never`, from chapter 9, so useful: in a union, it's how you **erase**.
 
 TypeScript already comes with one that does this, `NonNullable`.
 

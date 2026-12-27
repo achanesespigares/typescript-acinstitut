@@ -75,7 +75,7 @@ Turn on “Prediction”. In each version, say which test is going to fail. Then
 "No upper limit. An 11 walks right in.",
 "Without looking at anything. Two fail at once, and between the two they tell you what's going on."],
 "solo":["The good function, with the test that almost everyone writes first.",
-"This one does catch it. The test was looking at exactly the comma.",
+"This one does catch it. The comma is exactly what the test was looking at.",
 "It slipped through. With `7,5` it works perfectly.",
 "This one slipped through too.",
 "And this one.",
@@ -127,7 +127,7 @@ Testing the page in the previous chapter is harder: you have to open a browser a
 So it's a good idea for the hard part to be **small**:
 
 - The calculations and the decisions, in functions that don't touch the page. For those, plenty of tests.
-- The page, as simple-minded as possible: it takes the event, calls the function and draws.
+- The page, as simple as possible: it takes the event, calls the function and draws.
 
 That's why we were dividing things up into drawers. A program that's hard to test is usually a program that's badly divided up.
 
@@ -193,7 +193,7 @@ But you can ask the compiler to look harder. Or less hard. It has switches, and 
    });
    ```
 
-4. **Red first.** Someone asks: with `"7.5 "`, with a space at the end, does it work? Write the test and say so without looking.
+4. **Red first.** Someone asks: with `"7.5 "`, with a space at the end, does it work? Write the test, and give your answer without looking.
 
 5. **Write three.** For `first<T>(list: T[]): T | undefined`, from chapter 10.
 

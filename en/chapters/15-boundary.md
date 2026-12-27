@@ -15,7 +15,7 @@ It works because there is a border, and because nobody gets in any other way.
 
 ## The question
 
-While running there are no types left. And data from outside comes in however it comes in.
+When the program runs, there are no types left. And data from outside arrives in whatever shape it's in.
 
 Where do you check it? And how does the compiler find out that it's been checked?
 
@@ -29,16 +29,16 @@ Where do you check it? And how does the compiler find out that it's been checked
 | You don't get through | A message that says why |
 | Once inside, nobody asks for it | The rest of the program trusts it |
 
-What counts as “outside”? Everything your program didn't write: forms, files, `JSON.parse`, what a server answers, what you saved in the browser yesterday.
+What counts as “outside”? Everything your program didn't write: forms, files, `JSON.parse`, what a server sends back, what you saved in the browser yesterday.
 
 ## Building it
 
-### 1 · Taking it on trust
+### 1 · Taking it on faith
 
 An order comes in as text. Someone has written the units in quotes.
 
 :::{tip} Predict
-One loaf more than they ask for: `units + 1`. What type does `total` have, and what is its value?
+One more loaf than they ask for: `units + 1`. What type does `total` have, and what is its value?
 :::
 
 ```{literalinclude} ../programs/15-boundary-1.ts
@@ -53,7 +53,7 @@ One loaf more than they ask for: `units + 1`. What type does `total` have, and w
 
 ### 2 · Passport control
 
-The control function does two things. It really looks, while running. And its sign tells the compiler what a “yes” means:
+The checking function does two things. It really looks, when the program runs. And its sign tells the compiler what a “yes” means:
 
 `x is Order` is read “if I return `true`, it's because x **is an Order**”.
 
@@ -63,27 +63,27 @@ The control function does two things. It really looks, while running. And its si
 
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/15-boundary-2.json","titulo":"With its passport in order","etiqueta":"2 · x is Order","idea":"The second order has its units in quotes.","variables":["data"],
-"notas":{"11":"Just arrived: `unknown`. It isn't allowed to do anything.","12":"It got through the control. Here it's an `Order`, and you can use it.","14":"It didn't get through. It's still an unknown."},
-"corre":{"1":"The `type` does nothing.","3":"The control is learned.","9":"`handle` is learned.","17":"The first order.","18":"The second one.","10":["The text is read.","The text is read."],
-"11":["`units` is 2. Let's see what the control says.","`units` is `\"2\"`, in quotes."],
+"notas":{"11":"Just arrived: `unknown`. You can't do anything with it.","12":"It passed the check. Here it's an `Order`, and you can use it.","14":"It didn't pass. It's still an unknown."},
+"corre":{"1":"The `type` does nothing.","3":"The check is defined.","9":"`handle` is defined.","17":"The first order.","18":"The second one.","10":["The text is read.","The text is read."],
+"11":["`units` is 2. Let's see what the check says.","`units` is `\"2\"`, in quotes."],
 "4":["Is it an object? Does it have a `product`, and is it a string? Does it have `units`, and is it a number? Yes to everything.","Yes to everything… except the last one. It's a string."],
 "12":"In. 2 plus 1 is 3.","14":"Out."}}
 ```
 
-Look at `const data: unknown`. That's half the trick. `JSON.parse` returns `any`, which slips in anywhere. With `unknown` there's no way to skip the control: without going through it, the program doesn't compile.
+Look at `const data: unknown`. That's half the trick. `JSON.parse` returns `any`, which slips in anywhere. With `unknown` there's no way to skip the check: without it, the program doesn't compile.
 
 ### 3 · Saying why
 
-A plain “no” isn't much help. It's more useful to ask about one thing at a time and answer which one failed.
+A plain “no” isn't much help. It's more useful to ask about one thing at a time and say which one failed.
 
 ```{literalinclude} ../programs/15-boundary-3.ts
 :language: typescript
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/15-boundary-3.json","titulo":"Every question teaches something","etiqueta":"3 · Step by step","idea":"Four pieces of data. See which question each one falls at.","variables":["data"],
+{"archivo":"datos/lecturas/15-boundary-3.json","titulo":"Every question teaches something","etiqueta":"3 · Step by step","idea":"Four pieces of data. See which question stops each one.","variables":["data"],
 "notas":{"4":"Nothing is known.","5":"It isn't even an object.","7":"It's an `object`. That's a start.","8":"Either it has no `product`, or it isn't a string.","10":"Now it knows that it has a `product` field.","11":"Something is wrong with `units`.","13":"It has both fields, and what's in each one has been checked."},
-"corre":{"1":"The `type` does nothing.","3":"The function is learned.","16":"First, a 7.","17":"An order with no product.","18":"One with quotes.","19":"And a good one, with an extra field: `password`.",
+"corre":{"1":"The `type` does nothing.","3":"The function is defined.","16":"First, a 7.","17":"An order with no product.","18":"One with quotes.","19":"And a good one, with an extra field: `password`.",
 "4":["Is it an object? No.","Is it an object? Yes.","Is it an object? Yes.","Is it an object? Yes."],"5":"Out, and we know why.",
 "7":["Does it have a product? No.","Does it have a product? Yes.","Does it have a product? Yes."],"8":"Out.",
 "10":["Are the units a number? No.","Are the units a number? Yes."],"11":"Out.",
@@ -94,7 +94,7 @@ Line 13 doesn't return `data`: it copies the two fields. That way nothing extra 
 
 ### 4 · Just once, at the door
 
-The control goes **at the entrance**, and nowhere else:
+The check goes **at the entrance**, and nowhere else:
 
 ```text
    outside               │   inside
@@ -118,7 +118,7 @@ As for the `any`s, put `: unknown` on them as soon as you receive them.
 
 ::::{div}
 :class: afondo
-### 6 · A control that lies
+### 6 · A check that lies
 
 The compiler believes what the sign says. It **doesn't check** that the function looks properly:
 
@@ -127,16 +127,16 @@ The compiler believes what the sign says. It **doesn't check** that the function
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/15-boundary-4.json","titulo":"The guard is asleep","etiqueta":"6 · In depth","idea":"The control only looks at whether it isn't `null`.","variables":["data"],
-"notas":{"8":"An unknown.","9":"The control said yes, and the compiler believes it: `Order`."},
-"corre":{"1":"The `type` does nothing.","3":"The control is learned.","7":"A 7 arrives.","8":"Is it an order?","4":"7 isn't `null`. It gets through.","9":"A 7 has no `product`."}}
+{"archivo":"datos/lecturas/15-boundary-4.json","titulo":"The guard is asleep","etiqueta":"6 · In depth","idea":"The check only makes sure it isn't `null`.","variables":["data"],
+"notas":{"8":"An unknown.","9":"The check said yes, and the compiler believes it: `Order`."},
+"corre":{"1":"The `type` does nothing.","3":"The check is defined.","7":"A 7 arrives.","8":"Is it an order?","4":"7 isn't `null`. It gets through.","9":"A 7 has no `product`."}}
 ```
 
 It's the most delicate part of the whole program. It deserves its own tests, and we'll write them in part V.
 
 ### 7 · Let someone else write it
 
-With two fields you do it by hand. With thirty, you don't. There are libraries for this, and the most widely used is **Zod**. You describe the shape **once**, with code that exists while running, and the type comes from there:
+With two fields you do it by hand. With thirty, you don't. There are libraries for this, and the most widely used is **Zod**. You describe the shape **once**, with code that exists when the program runs, and the type comes from there:
 
 ```typescript
 import { z } from "zod";
@@ -152,7 +152,7 @@ if (r.success) {
 }
 ```
 
-It answers that in `units` it expected a number and got a string. And `z.infer` has no secrets for you anymore: it's a type that gets worked out, like the ones in part III.
+It says it expected a number in `units` and got a string. And `z.infer` has no secrets for you anymore: it's a type that gets computed, like the ones in part III.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -180,13 +180,13 @@ It answers that in `units` it expected a number and got a string. And `z.infer` 
 
 ## What is still missing
 
-We said “what a server answers” as if it were already there.
+We said “what a server sends back” as if it were already there.
 
 But a server takes time. One second, three, or it never answers. What does the program do in the meantime? Does it stand there watching?
 
 ## Exercises
 
-1. **Inside or outside?** Say which of these need a control: the result of one of your own functions, what someone types into a box, a constant in your program, a file your program saved yesterday.
+1. **Inside or outside?** Say which of these need checking: the result of one of your own functions, what someone types into a box, a constant in your program, a file your program saved yesterday.
 
 2. **A point.** Write `isPoint(x: unknown): x is { x: number; y: number }`.
 
@@ -236,5 +236,5 @@ But a server takes time. One second, three, or it never answers. What does the p
 
 ::::{div}
 :class: afondo
-5. One control that uses another: `return Array.isArray(x) && x.every(isOrder);`, with the sign `x is Order[]`.
+5. One check that uses another: `return Array.isArray(x) && x.every(isOrder);`, with the sign `x is Order[]`.
 ::::

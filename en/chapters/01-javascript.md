@@ -57,7 +57,7 @@ There's a letter missing somewhere. Will the program stop? What will it print?
 "traduce":"There is no `prce` in `bread`. Did you mean `price`?"}
 ```
 
-In JavaScript the program works, and prints `Total: NaN`. The compiler, on the other hand, points at the word and even suggests the right one.
+In JavaScript the program runs, and prints `Total: NaN`. The compiler, on the other hand, points at the word and even suggests the right one.
 
 ### 2 · Saying what each piece of data is
 
@@ -82,7 +82,7 @@ In return, anyone who uses it wrong finds out right away:
 "2":"In here, both of them are numbers. They can be multiplied.",
 "5":"Someone calls it. Are they giving it what it asks for?"},
 "corre":{
-"1":"Here the function is only learned. It doesn't run yet.","5":"It's called with a string and a number.",
+"1":"Here the function is only defined. It doesn't run yet.","5":"It's called with a string and a number.",
 "2":"`\"1,50\"` times 3… It can't make sense of the comma.","0":"`NaN` again, and again without a warning."},
 "traduce":"You're giving a string (`string`) to a function that asks for a number (`number`)."}
 ```
@@ -133,7 +133,7 @@ With an editor like VS Code you don't even need that: it underlines as you type,
 | A field that doesn't exist | Doesn't compile | Error when it gets to that line | Doesn't compile |
 | Saying it's a number | `price: number` | `price: float` | `price: f64` |
 | Who checks it | `tsc` | `mypy` or `pyright`, if you install them | The compiler |
-| While running, the types… | Are gone | Are there, and nobody looks at them | Are no longer needed |
+| When it runs, the types… | Are gone | Are there, and nobody looks at them | Are no longer needed |
 :::
 
 ## Connections

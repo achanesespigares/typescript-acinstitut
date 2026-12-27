@@ -15,7 +15,7 @@ A new student arrives. You add them to the first sheet. They aren't on the bulle
 
 ## The question
 
-It's the same with types: a copy made by hand gets old, and nobody tells you.
+It's the same with types: a copy made by hand goes out of date, and nobody tells you.
 
 Can you say “like that one, but without the email”?
 
@@ -30,7 +30,7 @@ Can you say “like that one, but without the email”?
 | What's in its `grade` field | `Student["grade"]` |
 | The type of something that already exists | `typeof SIZES` |
 
-They're types that are **worked out** from another one. If the original changes, they change by themselves.
+They're types that are **computed** from another one. If the original changes, they change by themselves.
 
 ## Building it
 
@@ -78,7 +78,7 @@ What will happen to each field?
 For anything that everyone can see, `Pick` is the more cautious choice.
 
 :::{warning} The type doesn't erase anything
-`Public` says what your code **can use**. If you assign to `onTheWeb` a variable that carries the email inside, the email is still there while running. To really remove it you have to make a new object, without it. We'll see that in part IV.
+`Public` says what your code **can use**. If you assign to `onTheWeb` a variable that carries the email inside, the email is still there when the program runs. To really remove it you have to make a new object, without it. We'll see that in part IV.
 :::
 
 ### 3 · The names of the fields
@@ -90,7 +90,7 @@ We want to sort a class by whatever field the user of the page chooses: by name,
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/11-derived-3.json","titulo":"One typo fewer","etiqueta":"3 · keyof","idea":"`field` isn't just any string.","variables":["field"],"alFinal":true,
+{"archivo":"datos/lecturas/11-derived-3.json","titulo":"One less typo","etiqueta":"3 · keyof","idea":"`field` isn't just any string.","variables":["field"],"alFinal":true,
 "notas":{"5":"Three tiles, taken from the fields of `Student`. Nobody wrote them by hand."},
 "traduce":"`\"grades\"` isn't a field of `Student`. The field is called `\"grade\"`."}
 ```
@@ -113,16 +113,16 @@ That makes two copies. With this, one is enough:
 ```
 
 ```{anywidget} ../widgets/maquina.mjs
-{"archivo":"datos/calculos/11-derived-4.json","titulo":"The list comes first","etiqueta":"4 · typeof","idea":"From the inside out: the list, one place and any place.",
-"notas":{"0":"`SIZES` exists while running: it's an ordinary list. The type comes from it.",
-"1":"The type of the list. Thanks to `as const`, it remembers what's in each place and that it can't be changed.",
-"2":"In place 0 there's the `\"S\"`.",
-"3":"In place “any number” there can be any of the three. **That's the union.**"}}
+{"archivo":"datos/calculos/11-derived-4.json","titulo":"The list comes first","etiqueta":"4 · typeof","idea":"From the inside out: the list, one position and any position.",
+"notas":{"0":"`SIZES` exists when the program runs: it's an ordinary list. The type comes from it.",
+"1":"The type of the list. Thanks to `as const`, it remembers what's at each position and that it can't be changed.",
+"2":"At position 0 there's the `\"S\"`.",
+"3":"At position “any number” there can be any of the three. **That's the union.**"}}
 ```
 
 If tomorrow there's an XL, you add it to the list and the type finds out by itself.
 
-There are two `typeof`s, and they're easy to mix up. In an `if`, it asks while running: `typeof x === "string"`. After a `type … =`, it asks the compiler for a type.
+There are two `typeof`s, and they're easy to mix up. In an `if`, it asks when the program runs: `typeof x === "string"`. After a `type … =`, it asks the compiler for a type.
 
 ::::{div}
 :class: afondo
@@ -168,7 +168,7 @@ The same function returns different types depending on what you ask for, and it 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"sql","ruta":"/capitulos/vistas","texto":"A table worked out from another one."},
-{"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Keys and values, while running."}
+{"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Keys and values, when the program runs."}
 ]}
 ```
 
@@ -176,7 +176,7 @@ The same function returns different types depending on what you ask for, and it 
 
 `Partial`, `Omit`, `Pick`… They work, and they come ready-made.
 
-But they aren't compiler magic. They're written in TypeScript, in one line each. With two pieces we don't know yet: one that **asks** and one that **goes through**.
+But they aren't compiler magic. They're written in TypeScript, in one line each. With two pieces we don't know yet: one that **asks** and one that **loops**.
 
 ## Exercises
 
@@ -187,7 +187,7 @@ But they aren't compiler magic. They're written in TypeScript, in one line each.
 
 2. **What is it?** With the same `Book`: `Book["pages"]`, `keyof Book`, `Book["title" | "read"]`.
 
-3. **The timetable.** Write, with `Record`, an object that goes from Monday to Friday, with a list of subjects for each day. What happens if you forget Thursday?
+3. **The schedule.** Write, with `Record`, an object that goes from Monday to Friday, with a list of subjects for each day. What happens if you forget Thursday?
 
 4. **A single list.** Starting from `const SUITS = ["hearts", "diamonds", "clubs", "spades"] as const`, get the type `Suit`. What happens if you take out the `as const`?
 
@@ -204,7 +204,7 @@ But they aren't compiler magic. They're written in TypeScript, in one line each.
 
    ```typescript
    type Day = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday";
-   type Timetable = Record<Day, string[]>;
+   type Schedule = Record<Day, string[]>;
    ```
 
 4. `type Suit = (typeof SUITS)[number];`. Without `as const`, the list is an ordinary `string[]`, and `Suit` ends up as `string`: any string will do.

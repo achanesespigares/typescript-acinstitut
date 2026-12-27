@@ -19,7 +19,7 @@ We've spent thirteen chapters writing types. When the computer runs the program,
 
 ## The idea
 
-| On the building site | In TypeScript |
+| On the construction site | In TypeScript |
 |---|---|
 | The scaffolding | The types |
 | While it's being built | While you write, and when you run `tsc` |
@@ -36,7 +36,7 @@ This is what Node does with your file before running it:
 
 ```{anywidget} ../widgets/borra.mjs
 {"archivo":"datos/borrados/14-erasing-1.json","titulo":"Taking down the scaffolding","etiqueta":"1 · Erasing","idea":"In color, what exists only for the compiler. Move forward and watch it fall.",
-"notas":["A program with its types. What's in color won't make it to the run.",
+"notas":["A program with its types. What's in color won't be there when the program runs.",
 "The whole `type`. `Student` no longer exists.",
 "What the function asked for. Now `students` can be anything.",
 "What it promised to return.",
@@ -58,7 +58,7 @@ We tell the compiler that the grade is a number. In the text it says `"9"`, in q
 :::
 
 ```{anywidget} ../widgets/borra.mjs
-{"archivo":"datos/borrados/14-erasing-2.json","titulo":"Three promises fewer","etiqueta":"2 · as and !","idea":"Notice what there **isn't** at the end: any check at all.",
+{"archivo":"datos/borrados/14-erasing-2.json","titulo":"Three fewer promises","etiqueta":"2 · as and !","idea":"Notice what there **isn't** at the end: any check at all.",
 "notas":["The compiler is at ease. We've told it three things, and it believed them.",
 "“It has a name, and maybe a grade.” Erased.",
 "“`grade` is a number.” Erased.",
@@ -77,12 +77,12 @@ It seems natural to ask “is this a `Student`?”.
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/14-erasing-3.json","titulo":"Asking for a ghost","etiqueta":"3 · instanceof","idea":"`instanceof` runs. `Student`, by then, doesn't exist.",
+{"archivo":"datos/lecturas/14-erasing-3.json","titulo":"Asking about a ghost","etiqueta":"3 · instanceof","idea":"`instanceof` runs. `Student`, by then, doesn't exist.",
 "notas":{"4":"`x` can be anything. And we ask whether it's a `Student`."},
-"traduce":"`Student` is only a type, and what's needed here is something that exists while running."}
+"traduce":"`Student` is only a type, and what's needed here is something that exists when the program runs."}
 ```
 
-You can ask about what **is** there while running:
+You can ask about what **is** there when the program runs:
 
 | Still there | Erased |
 |---|---|
@@ -94,7 +94,7 @@ You can ask about what **is** there while running:
 
 Look at the fourth one on the left. The tag on the unions in chapter 7 is **a real field**, and that's why you can ask about it.
 
-A class, like `Date`, is on both sides: it's a type and it also exists while running.
+A class, like `Date`, is on both sides: it's a type and it also exists when the program runs.
 
 ::::{div}
 :class: afondo
@@ -107,7 +107,7 @@ enum Size { S, M, L }
 console.log(Size.M);
 ```
 
-`Size` has to exist while running. Crossing it out isn't enough, and Node refuses:
+`Size` has to exist when the program runs. Crossing it out isn't enough, and Node refuses:
 
 ```text
 SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript enum is not supported in strip-only mode
@@ -122,14 +122,14 @@ const SIZES = ["S", "M", "L"] as const;
 type Size = (typeof SIZES)[number];
 ```
 
-The list exists while running. The type is erased. Each thing in its place.
+The list exists when the program runs. The type is erased. Each thing in its place.
 ::::
 
 :::{admonition} The same idea in three languages
 :class: seealso
 | | TypeScript | Python | Java |
 |---|---|---|---|
-| Types, while running | Have been erased | Are there, but nobody looks at them | Are there, and are checked |
+| Types, when the program runs | Have been erased | Are there, but nobody looks at them | Are there, and are checked |
 | Can you ask “are you a Student”? | With a `type`, no | `isinstance(x, Student)` | `x instanceof Student` |
 | And “are you a list of strings”? | No | Not directly | No: what goes between `< >` is erased too |
 :::
@@ -148,7 +148,7 @@ The list exists while running. The type is erased. Each thing in its place.
 
 ## What is still missing
 
-If there are no types while running, nobody checks anything.
+If there are no types when the program runs, nobody checks anything.
 
 Inside your program that doesn't matter: the compiler already checked it, line by line. But a program receives things **from outside**. A form, a file, another website. And the compiler has never seen any of that.
 
@@ -163,7 +163,7 @@ Inside your program that doesn't matter: the compiler already checked it, line b
    }
    ```
 
-2. **Can you ask?** Say which of these questions work while running: `typeof x === "number"`, `typeof x === "Student"`, `x instanceof Date`, `"radius" in x`.
+2. **Can you ask?** Say which of these questions work when the program runs: `typeof x === "number"`, `typeof x === "Student"`, `x instanceof Date`, `"radius" in x`.
 
 3. **What does it print?** It compiles without complaints: `const n = "5" as unknown as number; console.log(n + n);`
 
@@ -183,7 +183,7 @@ Inside your program that doesn't matter: the compiler already checked it, line b
    ```
 
 2. The first, the third and the fourth work. The second doesn't even compile: `typeof` never answers `"Student"`. It calls any card `"object"`.
-3. `55`. It's two strings stuck together. The double `as` silenced the compiler, and while running there's nothing left of it.
+3. `55`. It's two strings stuck together. The double `as` silenced the compiler, and when the program runs there's nothing left of it.
 
 ::::{div}
 :class: afondo

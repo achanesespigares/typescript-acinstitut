@@ -1,6 +1,6 @@
 ---
 title: "unknown and never"
-subtitle: Anything at all, or none?
+subtitle: Anything at all, or nothing?
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -50,7 +50,7 @@ It's the same program that failed in chapter 2, with one word changed: `unknown`
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/09-unknown-1.json","titulo":"The closed box","etiqueta":"1 · unknown","idea":"First, the compiler. Then, what has been avoided.","conError":true,"todo":true,
 "notas":{"1":"A 17 is stored, but the label says “unknown”.","2":"The compiler takes the label at its word: it doesn't know what it is."},
-"traduce":"Nobody knows what `data` is. And you can't ask something you don't know for capital letters.",
+"traduce":"Nobody knows what `data` is. And you can't put something in capital letters if you don't know what it is.",
 "corre":{"1":"The 17 is stored.","2":"A number doesn't know how to do capital letters."}}
 ```
 
@@ -70,7 +70,7 @@ You open it the usual way: by asking.
 "2":"Anything at all.","3":"A string: now `length` can be used.",
 "5":"It still says `unknown`. The strings have been taken away, but “everything except strings” has no name in TypeScript.",
 "6":"A number: now `toFixed` can be used.","8":"Neither a string nor a number. We still don't know."},
-"corre":{"1":"The function is learned.","11":"With a string.","12":"With a number.","13":"With a list.",
+"corre":{"1":"The function is defined.","11":"With a string.","12":"With a number.","13":"With a list.",
 "2":["A string? Yes.","A string? No.","A string? No."],"3":"Three letters.",
 "5":["A number? Yes.","A number? No again."],"6":"With one decimal.","8":"It's a list, and nobody had asked about lists."}}
 ```
@@ -95,7 +95,7 @@ In two places, mostly.
 "4":"`data` is whatever is in the text. You can ask anything for its `typeof`.",
 "6":"`e` is whatever was thrown. Nobody knows what.",
 "7":"It's a real error, so it has a `name`.","9":"It wasn't an error. Odd, but possible."},
-"corre":{"1":"The function is learned.","13":"A string that's well written.","14":"Another one, left open.",
+"corre":{"1":"The function is defined.","13":"A properly written string.","14":"Another one, left open.",
 "2":["It tries.","It tries."],"3":["The text is read.","The text is read… and it makes no sense."],
 "4":"A list. `typeof` calls lists `object`.",
 "6":"It has jumped to the `catch`. Is it an error?","7":"It is: a `SyntaxError`."}}
@@ -122,7 +122,7 @@ Why would anyone want a function that can't be called?
 "notas":{
 "8":"Three sizes.","9":"The S.","11":"Two remain.","12":"The M.","14":"One remains.","15":"The L.",
 "17":"All taken care of: there are none left. `size` is `never`, and `impossible` accepts it."},
-"corre":{"1":"The `type` does nothing.","3":"`impossible` is learned.","7":"`price` is learned.","20":"With the `\"L\"`.",
+"corre":{"1":"The `type` does nothing.","3":"`impossible` is defined.","7":"`price` is defined.","20":"With the `\"L\"`.",
 "8":"S? No.","11":"M? No.","14":"L? Yes.","15":"€12. Nobody has reached line 17."}}
 ```
 
@@ -139,7 +139,7 @@ Now the store brings in the XL. It's added to the type, and nothing else:
 "notas":{
 "8":"Now there are four.","9":"The S.","11":"Three remain.","12":"The M.","14":"Two remain.","15":"The L.",
 "17":"Nobody should be left here. And there's the `\"XL\"`."},
-"traduce":"`\"XL\"` has got to a place that nobody was supposed to reach."}
+"traduce":"`\"XL\"` made it to a place that nobody was supposed to reach."}
 ```
 
 The error **names the missing one**. In chapter 7, the compiler said “a `return` is missing”, and you had to find out which. This one says `"XL"`.
@@ -171,7 +171,7 @@ And it also works in functions that don't return anything, where the other warni
 
 ## What is still missing
 
-We wrote a function that gives the first item of a list. Of any list:
+Let's write a function that gives the first item of a list. Of any list:
 
 ```typescript
 function first(list: unknown[]): unknown {

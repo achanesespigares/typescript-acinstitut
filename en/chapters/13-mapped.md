@@ -36,13 +36,13 @@ It's a loop. It looks like `for (const k of fields)`, but it goes through a type
 
 ## Building it
 
-### 1 · Partial, on the inside
+### 1 · Inside Partial
 
 ```{literalinclude} ../programs/13-mapped-1.ts
 :language: typescript
 ```
 
-Slowly: **for each `K`** among the fields of `T`, a field that's called `K`, that **may be missing** (`?`), and that holds **the same as it did before** (`T[K]`).
+Let's take it slowly: **for each `K`** among the fields of `T`, a field that's called `K`, that **may be missing** (`?`), and that holds **the same as it did before** (`T[K]`).
 
 ```{anywidget} ../widgets/maquina.mjs
 {"archivo":"datos/calculos/13-mapped-1.json","titulo":"One template, three fields","etiqueta":"1 · For each field","idea":"`K` is `\"name\"`, then `\"email\"` and then `\"grade\"`.",
@@ -97,16 +97,16 @@ On line 9 of the program, `value.toFixed(1)` compiles without anyone having said
 
 ### 4 · Taking out fields
 
-If the name turns out to be `never`, the field doesn't come out. We already know how to ask, so we put the two pieces together: **going through** and **asking**.
+If the name turns out to be `never`, the field doesn't come out. We already know how to ask, so we put the two pieces together: **looping** and **asking**.
 
-A game has data and it has functions. To save it, only the data is any use.
+A game has data and it has functions. To save it, you only need the data.
 
 ```{literalinclude} ../programs/13-mapped-4.ts
 :language: typescript
 ```
 
 ```{anywidget} ../widgets/maquina.mjs
-{"archivo":"datos/calculos/13-mapped-4.json","titulo":"Only the data","etiqueta":"4 · Going through and asking","idea":"For each field: is it a function? Then, out.",
+{"archivo":"datos/calculos/13-mapped-4.json","titulo":"Only the data","etiqueta":"4 · Looping and asking","idea":"For each field: is it a function? Then, out.",
 "notas":{"0":"Two pieces of data and two functions.","1":"A string. It stays.","2":"A number. It stays.","3":"A function: its name turns into `never`, and it doesn't come out.","4":"Another one. Same thing.","fin":"Exactly what can be saved."}}
 ```
 
@@ -129,14 +129,14 @@ With this you can write enormously long types that hardly anyone understands. Be
 - **How many times will you use it?** For just one place, three fields written by hand are easier to read.
 - **Will the reader understand it?** A type that nobody understands doesn't protect: it gets in the way.
 
-Types are there so that the program can be understood. If they complicate it, they're playing for the wrong team.
+Types are there so that the program can be understood. If they complicate it, they're on the wrong side.
 
 :::{admonition} The same idea elsewhere
 :class: seealso
 | | For each field… | When |
 |---|---|---|
 | TypeScript | `{ [K in keyof T]: … }` | While compiling |
-| Python | `{k: f(v) for k, v in card.items()}` | While running, and with values |
+| Python | `{k: f(v) for k, v in card.items()}` | When the program runs, and with values |
 | Rust | A `#[derive(…)]`, which writes code for you | While compiling |
 :::
 
@@ -149,7 +149,7 @@ Types are there so that the program can be understood. If they complicate it, th
 {"hilos":[
 {"libro":"haskell","ruta":"/capitulos/map-filter","texto":"map and filter, with actual lists."},
 {"libro":"rust","ruta":"/capitulos/traits","texto":"Asking the compiler to write code for you."},
-{"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Going through the keys of a dictionary, while running."}
+{"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Going through the keys of a dictionary, when the program runs."}
 ]}
 ```
 
@@ -171,7 +171,7 @@ Nothing. And it's a good idea to know what that means.
 
 4. **Write Pick.** It has two blanks, `T` and `K`, and `K` has to be one or more of the fields of `T`. You don't have to go through `keyof T`. What do you have to go through?
 
-5. **Only the numbers.** Write `Numbers<T>`, which leaves only the fields that are `number`. With `Student`, you have to be left with `{ grade: number }`.
+5. **Only the numbers.** Write `Numbers<T>`, which leaves only the fields that are `number`. With `Student`, the result has to be `{ grade: number }`.
 
 ## Answers
 
@@ -188,13 +188,13 @@ Nothing. And it's a good idea to know what that means.
    type Complete<T> = { [K in keyof T]-?: T[K] };
    ```
 
-4. You go through `K`, which is already the chosen ones:
+4. You go through `K`, which already holds only the chosen ones:
 
    ```typescript
    type Choose<T, K extends keyof T> = { [C in K]: T[C] };
    ```
 
-5. By going through and asking:
+5. By looping and asking:
 
    ```typescript
    type Numbers<T> = { [K in keyof T as T[K] extends number ? K : never]: T[K] };

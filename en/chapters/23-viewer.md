@@ -23,7 +23,7 @@ No. The program **has already run**, and someone took a snapshot at every line. 
 
 | The notebook | The viewer |
 |---|---|
-| Drawing each page | **Recording**: running the program and noting down every step |
+| Drawing each page | **Recording**: running the program and writing down every step |
 | The pages in order | A file with the list of steps |
 | Which page you're on | The state: a number, `k` |
 | Turning a page | `k += 1`, and draw |
@@ -46,7 +46,7 @@ How many passes does the `while` make? And what does it print?
 
 ### 2 · What a recording is
 
-Once again, types first. They're two lines:
+Once again, types first. It's just two lines:
 
 ```{literalinclude} ../programs/23-viewer/types.ts
 :language: typescript
@@ -141,10 +141,10 @@ Here's ours, live. Press its “Step ▶” and watch, in slow motion, what it d
 
 ```{anywidget} ../widgets/pagina.mjs
 {"archivo":"datos/paginas/23-viewer-viewer.mjs","titulo":"A viewer, inside another one","etiqueta":"6 · On the inside","idea":"There are two “Step ▶” buttons. The one on the page belongs to the viewer we've built. The one at the top, in color, belongs to the one that's watching it.","toca":"Press the **“Step ▶” on the page**, the small one.",
-"notas":{"33": "Someone pressed ◀. The state goes down by one.", "34": "And now, draw.", "37": "Someone pressed it. The state **is a number**, and it goes up by one.", "38": "`k` has already changed. The page hasn't yet.", "22": "`draw` looks for page number `k`.", "23": "Is there a page? The compiler forced us to ask.", "24": "A small function: it says whether a line gets the arrow.", "25": "The whole code, with the arrow in its place.", "26": "The data on this page, two by two: the name and its value.", "27": "They're written, one after another.", "28": "Is it the first one? Then ◀ is turned off.", "29": "Is it the last one? Then the other one is turned off. That's why `k` never runs off the end."},"fin":"One complete round: event, state, draw. Go back to the page and try ◀."}
+"notas":{"33": "Someone pressed ◀. The state goes down by one.", "34": "And now, draw.", "37": "Someone pressed it. The state **is a number**, and it goes up by one.", "38": "`k` has already changed. The page hasn't yet.", "22": "`draw` looks for page number `k`.", "23": "Is there a page? The compiler forced us to ask.", "24": "A small function: it says whether a line gets the arrow.", "25": "The whole code, with the arrow in its place.", "26": "The data on this page, in pairs: the name and its value.", "27": "They're written, one after another.", "28": "Is it the first one? Then ◀ is turned off.", "29": "Is it the last one? Then the other one is turned off. That's why `k` never runs off the end."},"fin":"One complete round: event, state, draw. Go back to the page and try ◀."}
 ```
 
-A program that shows how a program works that shows how a program works.
+A program that shows the inside of a program that shows the inside of a program.
 
 ::::{div}
 :class: afondo
@@ -175,7 +175,7 @@ The code is in [the repository](https://github.com/achanesespigares/typescript-a
 
 ## Connections
 
-- Euclid's program works because $\operatorname{gcd}(a, b) = \operatorname{gcd}(b, a \bmod b)$. Go back to the viewer and look at `a` and `b`: they change on every pass, and their greatest common divisor is always 6. What doesn't change is called an **invariant**.
+- Euclid's program works because $\operatorname{gcd}(a, b) = \operatorname{gcd}(b, a \bmod b)$. Go back to the viewer and look at `a` and `b` each time the arrow gets back to the `while`: they've changed, and their greatest common divisor is always 6. What doesn't change is called an **invariant**.
 - It always ends, because `b` goes down on every pass and can't go below 0.
 - The movie of a program, state by state, has a name: its **trace**.
 
@@ -240,7 +240,7 @@ The code is in [the repository](https://github.com/achanesespigares/typescript-a
    });
    ```
 
-   We learned the first two lines by trying it out. When you get to the end, “Step ▶” turns off **and keeps the keyboard**: the ◀ key no longer did anything. That's why, after each click, the keyboard goes to the whole box.
+   We learned the first two lines by trying it out. When you get to the end, “Step ▶” turns off **and keeps the keyboard focus**: the ◀ key stopped working. That's why, after each click, the focus goes to the whole box.
 
 ::::{div}
 :class: afondo
@@ -274,8 +274,8 @@ You started with a baguette and a misspelled `prce`. You've ended up writing the
 
 To keep going:
 
-- **Make something of your own.** A quiz for your class, a scoreboard, a calendar. Small, and for someone to use.
+- **Make something of your own.** A quiz for your class, a scoreboard, a calendar. Keep it small, and get someone to use it.
 - **The official handbook**, at [typescriptlang.org](https://www.typescriptlang.org/docs/). Now it makes sense.
-- **Another language.** In [the comparison](https://mirar-y-ver.antonychanes.com) (in Spanish) you can see how they're alike and choose by what you want to make.
+- **Another language.** In [the comparison](https://mirar-y-ver.antonychanes.com) (in Spanish) you can see how they're alike and choose based on what you want to make.
 
 The compiler looks at your program before anyone else does. Now, when it tells you something, you'll know what it's seeing.

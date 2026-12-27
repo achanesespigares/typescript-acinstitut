@@ -32,7 +32,7 @@ How do you say “this may be missing”? And what do you do about it, without f
 ### 1 · A question mark
 
 :::{tip} Predict
-`guardian` has a `?`. We want to write it in capital letters. Will it let us?
+`guardian` has a `?`. We want to write it in capital letters. Will the compiler let us?
 :::
 
 ```{literalinclude} ../programs/08-missing-1.ts
@@ -57,8 +57,8 @@ The question mark isn't a new type. It's a union, like the ones you already know
 {"archivo":"datos/lecturas/08-missing-2.json","titulo":"The gap comes first","etiqueta":"2 · Asking","idea":"Ana has a guardian on file. Leo has left the space blank.","variables":["student.guardian"],
 "notas":{
 "4":"Is it missing?","5":"It's missing. The note goes to the family.",
-"7":"If it were missing, it would have ended on line 5. There's a string here."},
-"corre":{"1":"The `type` does nothing while running.","3":"The function is learned.",
+"7":"If it had been missing, the function would have ended on line 5. There's a string here."},
+"corre":{"1":"The `type` does nothing when the program runs.","3":"The function is defined.",
 "10":"With Ana.","11":"With Leo, who has no `guardian`.",
 "4":["There's a guardian: `\"Marta\"`.","There isn't: `undefined`. Nobody wrote it, and this is what comes out when you ask for it."],
 "7":"It's used.","5":"The note goes to the family."}}
@@ -70,7 +70,7 @@ Very often the answer is short: “and if there isn't one, put this instead”. 
 
 People used to write it with `||`, and you'll still see that everywhere. They look alike. They aren't the same.
 
-In a store, if nobody has said how many units, 10 are assumed:
+In a store, if nobody says how many units, the store assumes 10:
 
 :::{tip} Predict
 There are two calls: with `undefined` and with `0`. What does each one print?
@@ -84,7 +84,7 @@ There are two calls: with `undefined` and with `0`. What does each one print?
 {"archivo":"datos/lecturas/08-missing-3.json","titulo":"The zero again","etiqueta":"3 · || and ??","idea":"The same thing, done both ways.","empieza":"corre",
 "notas":{
 "2":"A number, or nothing.","3":"`withOr` is a number for sure: if it was missing, 10.","4":"And so is `withMarks`. For the compiler, both are fine."},
-"corre":{"1":"The function is learned.","7":"Nobody has said how many.","8":"Someone has said **zero**.",
+"corre":{"1":"The function is defined.","7":"Nobody has said how many.","8":"Someone has said **zero**.",
 "2":["The data is missing.","There is data, and it's 0."],
 "3":["`||` has put in the 10.","`||` has put in a 10. But there was data: it was 0."],
 "4":["`??` has put in the 10 too. Here they agree.","`??` has respected the 0."],
@@ -107,7 +107,7 @@ So there are two gaps in a row: the student may not be there and, if they are, t
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/08-missing-4.json","titulo":"Step by step, without falling","etiqueta":"4 · ?.","idea":"Eva isn't in the class.","variables":["ana","eva","one","other"],
+{"archivo":"datos/lecturas/08-missing-4.json","titulo":"Step by step, without crashing","etiqueta":"4 · ?.","idea":"Eva isn't in the class.","variables":["ana","eva","one","other"],
 "notas":{
 "5":"It has looked for Ana. She may or may not be there.","6":"The same with Eva.",
 "7":"`one` came out of `ana?.guardian`. Ana may be missing, or her guardian: there are two tiles.",
@@ -118,10 +118,10 @@ So there are two gaps in a row: the student may not be there and, if they are, t
 "6":"Eva isn't there: `undefined`.",
 "7":"From Ana it was able to get to her guardian.",
 "8":"With Eva, `?.` stopped and gave `undefined`. And `??` put in the fallback.",
-"0":"Two gaps, and the program hasn't fallen over."}}
+"0":"Two gaps, and the program hasn't crashed."}}
 ```
 
-Compare it with chapter 3. There, `grades[9]` claimed to be a number even if there was nothing. `find` is more sincere: its sign warns you.
+Compare it with chapter 3. There, `grades[9]` claimed to be a number even if there was nothing. `find` is more honest: its sign warns you.
 
 ### 5 · undefined or null?
 
@@ -147,10 +147,10 @@ An exclamation point at the end, `leo.guardian!`, means “this isn't missing, f
 ```{anywidget} ../widgets/sabe.mjs
 {"archivo":"datos/lecturas/08-missing-5.json","titulo":"A broken promise","etiqueta":"6 · In depth","idea":"Compare `guardian` in the two modes.","variables":["leo.guardian","guardian"],
 "notas":{"4":"It may be missing.","5":"With the `!`, `guardian` is a string. You said so yourself.","0":"The compiler has no complaints."},
-"corre":{"1":"The `type` does nothing.","3":"Leo, with no guardian.","4":"The `!` checks nothing. While running, it doesn't even exist.","5":"The compiler believed there was a string here. There's `undefined`."}}
+"corre":{"1":"The `type` does nothing.","3":"Leo, with no guardian.","4":"The `!` checks nothing. When the program runs, it doesn't even exist.","5":"The compiler believed there was a string here. There's `undefined`."}}
 ```
 
-It's a cousin of the `as` in chapter 6: it fixes nothing, it only silences. If you write it, let it be because you know something the compiler can't know. And there's almost always a better way out: an `if` or a `??`.
+It's a cousin of the `as` in chapter 6: it doesn't fix anything, it just keeps the compiler quiet. If you write it, make sure it's because you know something the compiler can't know. And there's almost always a better way out: an `if` or a `??`.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -194,7 +194,7 @@ What type does something have when you don't know what it is?
 
 3. **What does it give?** Without running it: `null ?? 5`, `0 ?? 5`, `"" || "nothing"`, `false ?? true`.
 
-4. **The chain.** With `type Group = { delegate?: { name: string; email?: string } }`, write in one line the email of the delegate of `g`, or `"no email"`.
+4. **The chain.** With `type Group = { leader?: { name: string; email?: string } }`, write in one line the email of the leader of `g`, or `"no email"`.
 
 ::::{div}
 :class: afondo
@@ -214,7 +214,7 @@ What type does something have when you don't know what it is?
    The default value from chapter 4 works too: `name = "whoever you are"`.
 2. The volume, with `??`: a 0 is “muted”, and it has to be respected. The nickname, with `||`: if it's empty, `""` arrives, and there we **do** want the fallback. `??` would leave the string empty.
 3. `5`, `0`, `"nothing"` and `false`. `??` only looks at whether something is missing: `0` and `false` are there.
-4. `g.delegate?.email ?? "no email"`.
+4. `g.leader?.email ?? "no email"`.
 
 ::::{div}
 :class: afondo

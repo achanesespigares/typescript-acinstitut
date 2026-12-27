@@ -36,7 +36,7 @@ TSC = [
     ("7 · 4", 'type State = { loading: boolean; grades?: number[]; reason?: string }; const s: State = { loading: true, grades: [9], reason: "no connection" };', None),
     ("7 · 4", programa("07-tags-4.ts") + 'const s: Loading | Ready | Failed = { kind: "loading", grades: [9], reason: "no connection" };', "does not exist in type"),
     ("7 ex3", IGUAL + 'type Dog = { kind: string; breed: string }; type Cat = { kind: string; color: string }; function w(x: Dog | Cat) { if (x.kind === "dog") { ok<Eq<typeof x, Dog | Cat>>(); } }', None),
-    ("8 ex4", IGUAL + 'type Group = { delegate?: { name: string; email?: string } }; const f = (g: Group) => g.delegate?.email ?? "no email"; ok<Eq<ReturnType<typeof f>, string>>();', None),
+    ("8 ex4", IGUAL + 'type Group = { leader?: { name: string; email?: string } }; const f = (g: Group) => g.leader?.email ?? "no email"; ok<Eq<ReturnType<typeof f>, string>>();', None),
     ("9 ex3", IGUAL + "ok<Eq<number | never, number>>(); ok<Eq<number | unknown, unknown>>(); ok<Eq<string | never, string>>(); ok<Eq<string | unknown, unknown>>();", None),
     ("9 ex4", "function impossible(x: never): never { throw x; }\n" + (PROG / "07-tags-3.ts").read_text(encoding="utf-8").replace("      return \"Sent to \" + payment.phone;\n", "      return \"Sent to \" + payment.phone;\n    default:\n      return impossible(payment);\n"), "Argument of type 'Voucher' is not assignable to parameter of type 'never'."),
     ("10 ex2", IGUAL + 'function times<T>(x: T, n: number): T[] { return Array(n).fill(x); } const a = times("ha", 3), b = times(0, 5), c = times([1], 2); ok<Eq<typeof a, string[]>>(); ok<Eq<typeof b, number[]>>(); ok<Eq<typeof c, number[][]>>();', None),

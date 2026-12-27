@@ -1,6 +1,6 @@
 " y " + xs.at(-1)⟹" and " + xs.at(-1)
 error: "un error", string: "un texto", number: "un número", lista: "una lista", boolean: "sí o no", object: "un objeto"⟹error: "an error", string: "a string", number: "a number", lista: "a list", boolean: "yes or no", object: "an object"
-aria-label="Qué quieres ver"⟹aria-label="What do you want to see"
+aria-label="Qué quieres ver"⟹aria-label="What you want to see"
 El compilador lee</button>⟹The compiler reads</button>
 El programa corre</button>⟹The program runs</button>
 aria-label="Paso anterior"⟹aria-label="Previous step"
@@ -13,7 +13,7 @@ Aquí se para. El programa **no compila**.⟹This is where it stops. The program
 Se acabó el programa.⟹The program is over.
 El compilador ha llegado al final sin una queja.⟹The compiler got to the end without a single complaint.
 "` vale `"⟹"` is `"
-Aquí solo se aprende la función. Todavía no se ejecuta.⟹Here the function is only learned. It doesn't run yet.
+Aquí solo se aprende la función. Todavía no se ejecuta.⟹Here the function is only defined. It doesn't run yet.
 "Se ejecuta la línea " + s.linea + "."⟹"Line " + s.linea + " runs."
 "El compilador lee la línea "⟹"The compiler reads line "
 "línea " + s.linea⟹"line " + s.linea
@@ -22,7 +22,7 @@ Aquí solo se aprende la función. Todavía no se ejecuta.⟹Here the function i
 <span>Lo que sabe aquí</span><span>antes de ejecutar</span>⟹<span>What it knows here</span><span>before running</span>
 "no existe aquí" : "todavía no existe"⟹"doesn't exist here" : "doesn't exist yet"
 ¿qué puede ser?⟹what can it be?
-<span>Lo que hay aquí</span><span>al ejecutar</span>⟹<span>What is here</span><span>while running</span>
+<span>Lo que hay aquí</span><span>al ejecutar</span>⟹<span>What is here</span><span>when it runs</span>
 "ya no existe" : "no existe aquí"⟹"no longer exists" : "doesn't exist here"
 <h6>Lo que escribe</h6>⟹<h6>What it prints</h6>
 "**Dilo tú.** Toca las fichas que ya no pueden ser en la línea "⟹"**Your turn.** Tap the tiles that are no longer possible on line "

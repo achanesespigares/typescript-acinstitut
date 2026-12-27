@@ -30,7 +30,7 @@ Start with [How to read this book](chapters/00-how-to-read.md).
 8. [What may be missing](chapters/08-missing.md)
 9. [unknown and never](chapters/09-unknown.md) (In depth)
 
-**Part III · Types that are worked out**
+**Part III · Types that are computed**
 
 10. [Generics](chapters/10-generics.md)
 11. [Types made from other types](chapters/11-derived.md)
@@ -59,5 +59,5 @@ Start with [How to read this book](chapters/00-how-to-read.md).
 :::{note} How to cite this book
 Chanes Espigares, A. (2026). *Mirar y ver · TypeScript · cómo piensa tu código* (version 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641635](https://zenodo.org/records/25641635)
 
-That is the reference of the original, in Spanish; this is its English edition. That version is stored in Zenodo and doesn't change. To recommend the book, use [https://doi.org/10.5281/zenodo.25641634](https://zenodo.org/records/25641634), which always leads to the latest one.
+That reference is for the original Spanish edition; you're reading its English translation. The version cited is stored on Zenodo and doesn't change. To recommend the book, use [https://doi.org/10.5281/zenodo.25641634](https://zenodo.org/records/25641634), which always leads to the latest one.
 :::

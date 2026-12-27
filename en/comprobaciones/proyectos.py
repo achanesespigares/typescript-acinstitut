@@ -33,7 +33,7 @@ def capitulo19(b):
         with open(d / "votes.ts", "a") as f: f.write(R[0])
         igual("19 · tsc", corre(d, "tsc", "-p", "."), (0, ""))
         (d / "web/index.html").write_text(re.search(r"```html\n(.*?)```", t, re.S)[1].replace("</form>", '</form><button id="undo">Undo</button>'))
-        (d / "web/votes.html").write_text('<p id="count"></p><button id="button">I like it</button><button id="zero">Zero</button><script type="module" src="votes.js"></script>')
+        (d / "web/votes.html").write_text('<p id="count"></p><button id="button">Like</button><button id="zero">Zero</button><script type="module" src="votes.js"></script>')
         u = sirve(d / "web"); g = b.new_page(); g.goto(u); v = lambda: (g.inner_text("#list"), g.inner_text("#average"), g.inner_text("#notice")); r = [v()]
         for x in ("7,5", "ten", "", "9"): g.fill("#box", x); g.click("text=Add"); r.append(v())
         g.click("#undo"); r.append(v()); no = "Type a number from 0 to 10"

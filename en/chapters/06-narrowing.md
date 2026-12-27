@@ -188,7 +188,7 @@ The most convenient thing is an editor like VS Code, which does it while you typ
 
 ::::{div}
 :class: afondo
-### 6 · When the compiler takes it on trust
+### 6 · When the compiler takes it on faith
 
 The compiler reads very well, but it doesn't see everything. This program compiles without a single complaint:
 
@@ -205,8 +205,8 @@ The compiler reads very well, but it doesn't see everything. This program compil
 "8":"There's a treat, for sure. And now a function is called.",
 "9":"It still believes there's a treat. It hasn't looked at what `haveSnack` does."},
 "corre":{
-"1":"A treat is put in the box.","3":"Here the function is only learned. It doesn't run yet.",
-"7":"There's some `\"fudge\"`. It goes in.",
+"1":"A treat is put in the box.","3":"Here the function is only defined. It doesn't run yet.",
+"7":"There's some `\"fudge\"`. The condition is true: in we go.",
 "8":"It calls `haveSnack`.",
 "4":"And `haveSnack` eats it.",
 "9":"In the box there's `null`. The program crashes."}}
@@ -231,7 +231,7 @@ TypeError: price.replace is not a function
 |---|---|---|---|
 | “One thing or another” | `number \| string` | `float \| str` | An `enum` |
 | Asking | `typeof price === "string"` | `isinstance(price, str)` | `match price { … }` |
-| If you don't ask | Doesn't compile | Fails while running, or you never find out | Doesn't compile |
+| If you don't ask | Doesn't compile | Fails when it runs, or you never find out | Doesn't compile |
 | Who keeps watch | `tsc`, beforehand | `mypy` or `pyright`, if you install them | The compiler, beforehand |
 :::
 
@@ -252,7 +252,7 @@ TypeError: price.replace is not a function
 
 All these tiles were easy to tell apart: a string looks nothing like a list.
 
-But imagine three ways to pay: by card, in cash or by phone. All three are objects, with their fields. `typeof` answers `"object"` to all three, and knocks none of them down.
+But imagine three ways to pay: by card, in cash or with your phone. All three are objects, with their fields. `typeof` answers `"object"` to all three, and knocks none of them down.
 
 Each one needs to have its name written on it.
 

@@ -15,7 +15,7 @@ If someone has written “KITCHEN” on the side of a box, there's no need to op
 
 ## The question
 
-In a store you can pay in three ways. For cash you note down how much you're given. For a card, its number. For a phone payment, the phone number.
+In a store you can pay in three ways. For cash you write down how much you're given. For a card, its number. For a mobile payment, the phone number.
 
 All three are objects. `typeof` answers `"object"` to all three. How do we tell them apart?
 
@@ -60,7 +60,7 @@ All three have `kind`. So that's something you can ask about.
 ```
 
 :::{tip} Predict
-Turn on “Prediction” and tap the tiles that fall at each line. On line 13 nobody has asked about the phone.
+Turn on “Prediction” and tap the tiles that fall at each line. On line 13 nobody has asked about the mobile payment.
 :::
 
 ```{anywidget} ../widgets/sabe.mjs
@@ -70,13 +70,13 @@ Turn on “Prediction” and tap the tiles that fall at each line. On line 13 no
 "8":"It's the cash one. It has `given`, and you can use it.",
 "10":"Cash is already gone. Does it say “card”?",
 "11":"Card: now there is a `number`.",
-"13":"Neither cash nor card. It's the phone, and it has `phone`."},
+"13":"Neither cash nor card. It's the mobile payment, and it has `phone`."},
 "corre":{
-"1":"The `type` lines do nothing while running.","2":"Neither does this one.","3":"Or this one.","4":"Or this one.","6":"The function is learned.",
-"16":"Paying by card.","17":"Paying by phone.",
+"1":"When the program runs, the `type` lines do nothing.","2":"Neither does this one.","3":"Or this one.","4":"Or this one.","6":"The function is defined.",
+"16":"Paying by card.","17":"Paying with a phone.",
 "7":["The tag says “card”. It isn't cash.","The tag says “mobile”. It isn't cash."],
 "10":["Card? Yes: it goes in.","Card? No."],
-"11":"The last four digits.","13":"The phone is what's left."}}
+"11":"The last four digits.","13":"Mobile is what's left."}}
 ```
 
 You asked about one word. And the compiler understood **which fields there are**: on line 11 it knows that `number` exists.
@@ -85,7 +85,7 @@ Type `payment.` in your editor inside each `if`. It will offer you different fie
 
 ### 3 · The day the voucher arrives
 
-A year later, the store accepts gift vouchers. Someone adds the type `Voucher`. And forgets about the receipt.
+A year later, the store accepts gift certificates, or vouchers. Someone adds the type `Voucher`. And forgets about the receipt.
 
 This time the receipt is written with `switch`, which is the way to ask about the same thing many times: “depending on what `kind` says…”.
 
@@ -101,14 +101,14 @@ Nobody has touched the function, and yesterday it compiled. Which tile will stil
 {"archivo":"datos/lecturas/07-tags-3.json","titulo":"A tile left unattended","etiqueta":"3 · A missing case","idea":"The compiler reads the whole function and then complains.","alFinal":true,
 "notas":{
 "8":"Now there are four. What does the tag say?",
-"10":"Cash: taken care of.","12":"Card: taken care of.","14":"Phone: taken care of.",
-"16":"This is where the `switch` ends. And `Voucher` **is still standing**: nobody thought about what to do with it."},
+"10":"Cash: taken care of.","12":"Card: taken care of.","14":"Mobile: taken care of.",
+"16":"This is where you come out of the `switch`. And `Voucher` **is still standing**: nobody thought about what to do with it."},
 "traduce":"The function is missing a `return` at the end. It promises a string, and there's a path on which it returns nothing: the voucher's."}
 ```
 
 This is the reason so many people use tagged unions. You add a case in **one** place, and the compiler takes you to the ones that have fallen short.
 
-Mind you, it warned you because the function **promised** a `string`. If you don't write what it returns, the compiler notes down “a string or `undefined`”, and keeps quiet.
+Keep in mind that it warned you because the function **promised** a `string`. If you don't write what it returns, the compiler writes down “a string or `undefined`”, and keeps quiet.
 
 ### 4 · A screen that can't lie
 
@@ -129,7 +129,7 @@ With tags, that **can't even be written**:
 ```
 
 ```{anywidget} ../widgets/sabe.mjs
-{"archivo":"datos/lecturas/07-tags-4.json","titulo":"One thing at a time","etiqueta":"4 · States","idea":"Look at line 14, where the `switch` ends.",
+{"archivo":"datos/lecturas/07-tags-4.json","titulo":"One thing at a time","etiqueta":"4 · States","idea":"Look at line 14, right after the `switch`.",
 "notas":{
 "6":"It's loading, it's ready or it has failed. Just one.",
 "8":"Loading: there are no grades to show, and you can't ask for them either.",
@@ -137,13 +137,13 @@ With tags, that **can't even be written**:
 "12":"Failed: here there's a `reason`.",
 "14":"They have **all** fallen. You can't get here, and that's why no `return` is missing. “No tiles” is called `never`."},
 "corre":{
-"1":"While running, the `type` lines do nothing.","2":"Neither does this one.","3":"Or this one.","5":"The function is learned.",
+"1":"When the program runs, the `type` lines do nothing.","2":"Neither does this one.","3":"Or this one.","5":"The function is defined.",
 "16":"First, loading.","17":"Then, ready, with two grades.",
 "6":["The tag says “loading”.","The tag says “ready”."],
 "8":"There's nothing more to say.","10":"Two grades."}}
 ```
 
-Design your types so that the impossible doesn't fit. It saves you from asking about it.
+Design your types so that the impossible doesn't fit. It saves you having to ask about it.
 
 ::::{div}
 :class: afondo
@@ -180,7 +180,7 @@ The tag doesn't have to be called `kind` or be a string, either. Any common fiel
 
 ## Connections
 
-- In algebra it's the **disjoint union**: you put sets together and note down which one each element comes from. That way they never get mixed up, even if they look alike.
+- In algebra it's the **disjoint union**: you put sets together and write down which one each element comes from. That way they never get mixed up, even if they look alike.
 - A message in an app is almost always this: “someone has joined”, “they've written something”, “they've left”. Each one with its data and its tag.
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -216,7 +216,7 @@ Do you need to set all this up just for a gap?
 
 ::::{div}
 :class: afondo
-5. **Right or wrong.** Write `divide(a, b)`, which returns `{ ok: true, value }` or `{ ok: false, reason }`. Then use it to print the result of 10 divided by 0.
+5. **It worked or it didn't.** Write `divide(a, b)`, which returns `{ ok: true, value }` or `{ ok: false, reason }`. Then use it to print the result of 10 divided by 0.
 ::::
 
 ## Answers

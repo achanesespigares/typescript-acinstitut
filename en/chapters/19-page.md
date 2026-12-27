@@ -52,7 +52,7 @@ The page is **from outside**, like the data in chapter 15. And you treat it the 
 
 ### 2 · Asking
 
-The pieces of a page are classes that exist while running: `HTMLInputElement` is a box, `HTMLButtonElement` is a button. With them, `instanceof` does work.
+The pieces of a page are classes that exist when the program runs: `HTMLInputElement` is a box, `HTMLButtonElement` is a button. With them, `instanceof` does work.
 
 ```{literalinclude} ../programs/19-page-2.ts
 :language: typescript
@@ -73,18 +73,18 @@ Doing that with every piece gets tiring. We write it once, with a blank:
 
 What's new is `type: new () => T`. It means “give me a class, and `T` will be whatever that class makes”. So `find("#grade", HTMLInputElement)` returns an `HTMLInputElement`, and it's really been checked.
 
-You'll see `document.querySelector("#grade") as HTMLInputElement` out there. It's shorter, and it's taking it on trust. The day someone changes the HTML, the error will show up far from here.
+You'll see `document.querySelector("#grade") as HTMLInputElement` out there. It's shorter, and it's taking it on faith. The day someone changes the HTML, the error will show up far from here.
 
 ### 4 · Event, state, draw
 
-An “I like it” button. This page is **real**: it works with the program next to it. Click the button and watch which lines run.
+A “Like” button. This page is **real**: it works with the program next to it. Click the button and watch which lines run.
 
 ```{anywidget} ../widgets/pagina.mjs
-{"archivo":"datos/paginas/19-page-votes.mjs","titulo":"I like it","etiqueta":"4 · A button","idea":"The state is a single variable, `votes`.","toca":"The program has already got ready and is waiting. **Click the button.**",
-"notas":{"12":"Someone clicked. First of all, change **the state**.","13":"The state already has another value, but look at the page: it hasn't found out yet.","8":"Now it draws: it looks at the state and writes."},"fin":"Done. It goes back to waiting, without using anything up. Press “Back to the page” and give it another go."}
+{"archivo":"datos/paginas/19-page-votes.mjs","titulo":"Like","etiqueta":"4 · A button","idea":"The state is a single variable, `votes`.","toca":"The program is all set up and waiting. **Click the button.**",
+"notas":{"12":"Someone clicked. First of all, change **the state**.","13":"The state already has another value, but look at the page: it hasn't found out yet.","8":"Now it draws: it looks at the state and writes."},"fin":"Done. It goes back to waiting, without using anything up. Press “Back to the page” and click it again."}
 ```
 
-`addEventListener` doesn't run the function: it notes it down. When someone clicks, it will go to the task queue from chapter 17.
+`addEventListener` doesn't run the function: it writes it down for later. When someone clicks, it will go to the task queue from chapter 17.
 
 Why not read the votes from the screen and add one? Because on the screen it says “1 vote”, which is text for people. The one that knows is the state. The screen **only shows**.
 
@@ -94,10 +94,10 @@ Now, a page that asks for grades and works out the average. Try it with a comma,
 
 ```{anywidget} ../widgets/pagina.mjs
 {"archivo":"datos/paginas/19-page-grades.mjs","titulo":"The class average","etiqueta":"5 · A form","idea":"`readGrade` is the function from chapter 15: the boundary.","toca":"Type a grade and click “Add”. Try making a mistake too.",
-"notas":{"21":"A form, if you don't tell it anything, reloads the whole page. With this, it doesn't.","22":"What's in the box is **always a string**. It goes through the boundary.","23":"Did a grade come out?","24":"No. The state keeps the grades it had and adds a notice.","26":"Yes. A new state, with one more grade and no notice.","27":"The box is emptied for the next one.","29":"The state is ready. Now it has to be seen.","14":"`draw` doesn't know what happened. It only looks at the state.","15":"The grades, one after another.","16":"The average, if there are any.","17":"And the notice. If there isn't one, it's left empty, and that way the previous one **erases itself**."},"fin":"One complete round. Go back to the page and try something else."}
+"notas":{"21":"A form, if you don't tell it anything, reloads the whole page. With this, it doesn't.","22":"What's in the box is **always a string**. It goes through the boundary.","23":"Did a grade come out?","24":"No. The state keeps the grades it had and adds a notice.","26":"Yes. A new state, with one more grade and no notice.","27":"The box is emptied for the next one.","29":"The state is ready. Now it has to be shown.","14":"`draw` doesn't know what happened. It only looks at the state.","15":"The grades, one after another.","16":"The average, if there are any.","17":"And the notice. If there isn't one, it's left empty, and that way the previous one **erases itself**."},"fin":"One complete round. Go back to the page and try something else."}
 ```
 
-`draw()` writes everything every time, even if only one thing has changed. It looks wasteful, and it's a great advantage: the page **can't** be left halfway, with an old notice next to a new grade.
+`draw()` writes everything every time, even if only one thing has changed. It looks wasteful, and it's a great advantage: the page **can't** end up half updated, with an old notice next to a new grade.
 
 ### 6 · Other people's text
 
@@ -132,7 +132,7 @@ In `tsconfig.json`:
 }
 ```
 
-When you run `npx tsc`, the same files turn up in the `web` folder without types, and with the `import`s ending in `.js`. The page is still missing, `web/index.html`:
+When you run `npx tsc`, the same files turn up in the `web` folder without types, and with the `import`s ending in `.js`. What's still missing is the page, `web/index.html`:
 
 ```html
 <!doctype html>
@@ -172,7 +172,7 @@ If you understand event → state → draw, you already know what they're about.
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"haskell","ruta":"/capitulos/io","texto":"Keeping what calculates apart from what touches the world."},
-{"libro":"go","ruta":"/capitulos/chat","texto":"The other side: a server that attends to many people at once."}
+{"libro":"go","ruta":"/capitulos/chat","texto":"The other side: a server that handles many people at once."}
 ]}
 ```
 
@@ -186,7 +186,7 @@ A month from now you'll change one line. Will you test everything again? And a y
 
 1. **What is state?** On a page with a stopwatch, say what is state and what can be worked out from it: the seconds that have gone by, the text “02:35”, whether it's running, the color of the button.
 
-2. **One more button.** Add to “I like it” a button that sets it to zero. Which three things do you have to write?
+2. **One more button.** Next to “Like”, add a button that sets the votes to zero. Which three things do you have to write?
 
 3. **Where's the bug?** Someone wrote this. It works until there are ten votes. Why?
 
@@ -197,12 +197,12 @@ A month from now you'll change one line. Will you test everything again? And a y
    });
    ```
 
-4. **Taking off the last one.** On the grades page, write what an “Undo” button would do, without touching `draw()`.
+4. **Removing the last one.** On the grades page, write what an “Undo” button would do, without touching `draw()`.
 
 ## Answers
 
 1. State: the seconds and whether it's running. The text and the color are worked out. If you store something that can be worked out, sooner or later the two will stop matching.
-2. The button in the HTML, finding it and noting down what it does:
+2. The button in the HTML, finding it and saying what it does:
 
    ```typescript
    const zero = find("#zero", HTMLButtonElement);

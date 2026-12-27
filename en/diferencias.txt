@@ -13,3 +13,12 @@
 14-erasing.md | texto | «Todos los visualizadores tienen dos botones» → “many of the viewers”: solo los tiene el de las fichas (sabe.mjs).
 15-boundary.md | texto | Ejercicio 4: se dice para qué es el replace de la coma.
 16-waiting.md | texto | «await solo se puede usar en una función async» → “or directly in a module”: el propio capítulo lo usa suelto en el ejemplo de allSettled.
+index.md | texto | La cita es la del original en español; se dice que esto es su traducción.
+11-derived.md | texto | Ejercicio 3: el horario es un schedule (type Schedule).
+19-page.md | texto | El ejemplo del charset usa “José” en vez de «Añadir»: la palabra tenía que llevar tilde.
+20-testing.md | texto | Las notas con coma («7,5») se conservan, porque la coma es lo que mira la prueba.
+21-options.md | texto | @ts-check: se dice “in your editor”, que es donde se nota. Con npx tsc haría falta allowJs.
+22-quiz.md | texto | Las notas usan punto decimal: programs/22-quiz/draw.ts no cambia el punto por una coma.
+22-quiz.md | texto | Fórmulas: E (estado) → S, con s_n en vez de e_n.
+23-viewer.md | texto | La carpeta herramientas/ conserva su nombre y se explica (tools).
+23-viewer.md | texto | El invariante se mira al volver al while: a mitad de vuelta, después de a = b, los dos valen lo mismo (18 y 18, 12 y 12) y su máximo común divisor no es 6.

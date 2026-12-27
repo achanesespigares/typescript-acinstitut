@@ -15,7 +15,7 @@ Anyone who doesn't get it tries to bite the pager.
 
 ## The question
 
-Requesting something from a server takes time. What does a function give you back when it **doesn't have yet** what you asked for?
+Requesting something from a server takes time. What does a function give you back when it **doesn't have** what you asked for **yet**?
 
 ## The idea
 
@@ -45,7 +45,7 @@ You don't need to understand `new Promise` right now. Look at the sign: it retur
 {"archivo":"datos/lecturas/16-waiting-1.json","titulo":"This isn't a grade","etiqueta":"1 · Without waiting","idea":"First, the compiler. Then, what has been avoided.","variables":["grade"],"conError":true,"todo":true,
 "notas":{"1":"The grades “the server” has.","3":"It promises a number… later.","4":"The promise is made in here.","5":"And the timer is set.","9":"Ana's grade is requested.","10":"`grade` is a `Promise<number>`. A pager, not a grade."},
 "traduce":"You can't add 1 to a promise. You haven't waited for it.",
-"corre":{"1":"The grades.","3":"The function is learned.","9":"Ana's is requested.","4":"The promise is made.","5":"Let me know in 300 ms.","10":"The 300 ms haven't gone by yet. There's a pending promise: `pending`.","0":"It has added 1 to a pager. In JavaScript, you see this mistake on many web pages."}}
+"corre":{"1":"The grades.","3":"The function is defined.","9":"Ana's is requested.","4":"The promise is made.","5":"Let me know in 300 ms.","10":"The 300 ms haven't gone by yet. There's a pending promise: `pending`.","0":"It has added 1 to a pager. In JavaScript, you see this mistake on many web pages."}}
 ```
 
 It's one of the mistakes you'll be most grateful to the compiler for catching.
@@ -138,7 +138,7 @@ for (const x of r) {
 
 ### 5 · On a real website
 
-With `fetch` everything in this part comes together. Waiting, looking at whether it went well and going through the control at the boundary:
+With `fetch` everything in this part comes together. Waiting, checking whether it went well and getting the data through the check at the boundary:
 
 ```typescript
 async function requestOrder(url: string): Promise<Order> {
@@ -173,7 +173,7 @@ Here the compiler says nothing:
 "Inside, it does wait: 300 ms.",
 "But `button` has gone about its business, and it already says that everything is saved. **It isn't true.**",
 "At 300 ms it finishes.",
-"Now it is.",
+"Now it's true.",
 "If someone closes the page in between, they've lost their work believing it was safe."]}
 ```
 
@@ -196,7 +196,7 @@ There are tools for this that read your code looking for slips. In ESLint, the r
 
 ## Connections
 
-- It's organizing a kitchen. If the oven takes forty minutes, you don't sit and watch it: in the meantime, you make the salad. The total time is set by the longest chain of things that depend on each other.
+- It's like organizing a kitchen. If the oven takes forty minutes, you don't sit and watch it: in the meantime, you make the salad. The total time is set by the longest chain of things that depend on each other.
 - In the viewers, the **order** is the one Node followed. Only the clock is make-believe, so that the numbers come out round on any computer.
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -216,7 +216,7 @@ So when Ana's answer arrives, who deals with it? And what if that person is busy
 
 1. **How long does it take?** `await a(200); await b(300);`, and `await Promise.all([a(200), b(300)]);`.
 
-2. **Can they go together?** First the student is requested. With their class number, the timetable is requested. And separately, the cafeteria menu. What would you request at the same time?
+2. **Can they go together?** First the student is requested. With their class number, the schedule is requested. And separately, the cafeteria menu. What would you request at the same time?
 
 3. **What type is it?** `request("Ana", 300)`, `await request("Ana", 300)` and `Promise.all([request("Ana", 300), request("Leo", 500)])`.
 
@@ -240,7 +240,7 @@ So when Ana's answer arrives, who deals with it? And what if that person is busy
 ## Answers
 
 1. 500 ms and 300 ms. The sum, and the slowest one.
-2. The student and the menu, at the same time. The timetable has to come after the student, because it needs their class.
+2. The student and the menu, at the same time. The schedule has to come after the student, because it needs their class.
 3. `Promise<number>`, `number` and `Promise<[number, number]>`.
 4. The `await` is missing. `open` is a promise, and a promise, in a `? :`, always counts as “yes”. It would print “There is class”, on Sundays too. The compiler sees it: `This condition will always return true since this 'Promise<boolean>' is always defined.` You fix it with `const open = await isSchoolDay("Sunday")`.
 

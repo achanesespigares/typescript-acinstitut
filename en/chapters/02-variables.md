@@ -104,7 +104,7 @@ The program compiles. What does it print?
 
 With strings, `+` sticks things together. It's enough for one of the two to be a string.
 
-The compiler doesn't warn you, because very often that's what you want: `"Hello, " + name`. But it does **show** you: hover over `total` and you'll see `string`.
+The compiler doesn't warn you, because very often that's what you want: `"Hello, " + firstName`. But it does **show** you: hover over `total` and you'll see `string`.
 
 You fix it by converting: `Number(price)`. Carefully, though:
 
@@ -113,7 +113,7 @@ You fix it by converting: `Number(price)`. Carefully, though:
 | `Number("12")` | `12` |
 | `Number("1.5")` | `1.5` |
 | `Number("1,5")` | `NaN` |
-| `Number("12 €")` | `NaN` |
+| `Number("€12")` | `NaN` |
 | `Number("")` | `0` |
 
 The last one is the worst: an empty box counts as zero.
@@ -146,7 +146,7 @@ There's a type that means “don't ask”: **`any`**. It's good for anything, an
 :class: afondo
 ### 5 · JavaScript's numbers
 
-There aren't integers on one side and decimals on the other. Everything is a `number`, a 64-bit decimal. That brings three surprises:
+There isn't one type for integers and another for decimals. Everything is a `number`, a 64-bit floating-point number. That brings three surprises:
 
 | You write | You get | Why |
 |---|---|---|
@@ -172,7 +172,7 @@ And with money, a time-honored habit: count in cents, which are whole numbers.
 ## Connections
 
 - In math you also say it first: “let *n* be an integer”. From there on, everything that follows counts on it.
-- To put strings and data together there's something handier than `+`: backticks. `` `${name} is ${age}` `` slots the values into place.
+- To put strings and data together there's something handier than `+`: backticks. `` `${firstName} is ${age}` `` slots the values into place.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
