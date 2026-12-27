@@ -52,7 +52,7 @@ It's one of the mistakes you'll be most grateful to the compiler for catching.
 
 ### 2 · Waiting
 
-`await` waits for the promise to be fulfilled and gives you what's inside. You can only use it in an `async` function, or directly in a module.
+`await` waits for the promise to be fulfilled and gives you what's inside. You can only use it in an `async` function, or on its own in a module (you'll see them in chapter 18).
 
 We're going to request three grades. They take 300, 500 and 200 milliseconds.
 

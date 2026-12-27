@@ -175,7 +175,7 @@ El código está en [el repositorio](https://github.com/achanesespigares/typescr
 
 ## Conexiones
 
-- Euclides funciona porque $\operatorname{mcd}(a, b) = \operatorname{mcd}(b, a \bmod b)$. Vuelve al visualizador y mira `a` y `b`: cambian en cada vuelta, y su máximo común divisor es siempre 6. Lo que no cambia se llama **invariante**.
+- Euclides funciona porque $\operatorname{mcd}(a, b) = \operatorname{mcd}(b, a \bmod b)$. Vuelve al visualizador y mira `a` y `b` cada vez que la flecha vuelve al `while`: han cambiado, y su máximo común divisor es siempre 6. Lo que no cambia se llama **invariante**.
 - Acaba siempre, porque `b` baja en cada vuelta y no puede bajar de 0.
 - La película de un programa, estado a estado, tiene un nombre: su **traza**.
 

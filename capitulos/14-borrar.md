@@ -137,7 +137,7 @@ La lista existe al ejecutar. El tipo se borra. Cada cosa en su sitio.
 ## Conexiones
 
 - En una demostración pasa lo mismo: las cuentas en sucio te llevan al resultado, y en el resultado no aparecen.
-- Todos los visualizadores de este libro tienen dos botones: «El compilador lee» y «El programa corre». Ahora ya sabes por qué son **dos mundos**. Solo comparten el texto del programa.
+- Muchos visualizadores de este libro tienen dos botones: «El compilador lee» y «El programa corre». Ahora ya sabes por qué son **dos mundos**. Solo comparten el texto del programa.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[

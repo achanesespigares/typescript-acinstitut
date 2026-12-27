@@ -116,7 +116,7 @@ El paso que cambia un proyecto es que esto se ejecute **solo**, cada vez que alg
 
 Nadie pasa mil archivos de JavaScript a TypeScript en una tarde. Se puede ir poco a poco:
 
-1. **Un archivo.** Escribe `// @ts-check` en la primera línea de un `.js`. El compilador lo mira, sin cambiarle nada más.
+1. **Un archivo.** Escribe `// @ts-check` en la primera línea de un `.js`. El compilador lo mira en tu propio editor, sin cambiarle nada más.
 2. **Con pistas.** En JavaScript, los tipos se pueden poner en un comentario:
 
    ```javascript

@@ -52,7 +52,7 @@ Es de los errores que más agradecerás que te cace el compilador.
 
 ### 2 · Esperar
 
-`await` espera a que la promesa se cumpla y te da lo que hay dentro. Solo se puede usar en una función `async`.
+`await` espera a que la promesa se cumpla y te da lo que hay dentro. Solo se puede usar en una función `async`, o suelto en un módulo (los verás en el capítulo 18).
 
 Vamos a pedir tres notas. Tardan 300, 500 y 200 milésimas de segundo.
 

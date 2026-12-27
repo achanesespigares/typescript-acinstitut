@@ -193,7 +193,7 @@ Si algo se va a hacer muchas veces, merece un nombre.
 
 2. **Páginas leídas.** Con una lista `libros: Libro[]`, suma las páginas de los que has leído.
 
-3. **¿Qué falla?** Hay un error en cada línea:
+3. **¿Qué falla?** Busca las líneas que tienen un error:
 
    ```typescript
    const notas = [9, 4];
