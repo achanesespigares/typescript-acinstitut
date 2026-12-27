@@ -9,11 +9,12 @@ import json, re, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 ES, EN = RAIZ / "capitulos", RAIZ / "en" / "chapters"
-CLAVES = {"sigue": "continue", "otraVez": "again", "grabacion": "recording"}
+CLAVES = {"sigue": "continue", "otraVez": "again", "grabacion": "recording", "codigo": "code", "pasos": "steps", "linea": "line", "datos": "values", "resto": "remainder"}
 CLAVES.update({f"{a}.ts": f"{b}.ts" for a, b in dict(notas="grades", numeros="numbers", principal="main", textos="texts", precios="prices").items()})
 
 
 def saca(t):
+    t = re.sub(r"^````.*?^````\s*$", "", t, flags=re.S | re.M)                    # el ejemplo de cómo se escribe uno
     return [(Path(m[1]).name, json.loads(m[2])) for m in re.finditer(r"^```\{anywidget\} (\S+)\n(.*?)^```\s*$", t, re.S | re.M)]
 
 

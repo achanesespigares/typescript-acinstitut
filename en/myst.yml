@@ -1,69 +1,65 @@
-# Mirar y ver · TypeScript · cómo piensa tu código · AC Institut
-# Jupyter Book 2 (motor MyST). Construir:  npx myst build --html
+# English edition · built from en/_obra by en/construye.py
 version: 1
 project:
-  id: typescript-acinstitut
+  id: typescript-acinstitut-en
   title: Mirar y ver · TypeScript
-  subtitle: cómo piensa tu código
+  subtitle: how your code thinks
   authors:
     - name: Antonio Chanes Espigares
   license: CC-BY-NC-ND-4.0
   github: https://github.com/achanesespigares/typescript-acinstitut
   exclude:
     - herramientas/**
-    - vista/**
-    - README.md
     - node_modules/**
     - programas/**
-    - comprobaciones/**
+    - programs/**
   toc:
     - file: index.md
-    - file: capitulos/00-como-leer.md
-    - title: Parte I · Primeros pasos
+    - file: chapters/00-how-to-read.md
+    - title: Part I · First steps
       children:
-        - file: capitulos/01-javascript.md
-        - file: capitulos/02-variables.md
-        - file: capitulos/03-objetos.md
-        - file: capitulos/04-funciones.md
-    - title: Parte II · El tipo se estrecha
+        - file: chapters/01-javascript.md
+        - file: chapters/02-variables.md
+        - file: chapters/03-objects.md
+        - file: chapters/04-functions.md
+    - title: Part II · The type narrows
       children:
-        - file: capitulos/05-uniones.md
-        - file: capitulos/06-estrechar.md
-        - file: capitulos/07-etiqueta.md
-        - file: capitulos/08-faltar.md
-        - file: capitulos/09-unknown.md
-    - title: Parte III · Tipos que se calculan
+        - file: chapters/05-unions.md
+        - file: chapters/06-narrowing.md
+        - file: chapters/07-tags.md
+        - file: chapters/08-missing.md
+        - file: chapters/09-unknown.md
+    - title: Part III · Types that are worked out
       children:
-        - file: capitulos/10-genericos.md
-        - file: capitulos/11-derivados.md
-        - file: capitulos/12-condicionales.md
-        - file: capitulos/13-mapeados.md
-    - title: Parte IV · Cuando ya corre
+        - file: chapters/10-generics.md
+        - file: chapters/11-derived.md
+        - file: chapters/12-conditional.md
+        - file: chapters/13-mapped.md
+    - title: Part IV · Once it's running
       children:
-        - file: capitulos/14-borrar.md
-        - file: capitulos/15-frontera.md
-        - file: capitulos/16-esperar.md
-        - file: capitulos/17-bucle.md
-    - title: Parte V · Trabajar como profesional
+        - file: chapters/14-erasing.md
+        - file: chapters/15-boundary.md
+        - file: chapters/16-waiting.md
+        - file: chapters/17-event-loop.md
+    - title: Part V · Working like a professional
       children:
-        - file: capitulos/18-modulos.md
-        - file: capitulos/19-pagina.md
-        - file: capitulos/20-pruebas.md
-        - file: capitulos/21-opciones.md
-    - title: Parte VI · Dos proyectos
+        - file: chapters/18-modules.md
+        - file: chapters/19-page.md
+        - file: chapters/20-testing.md
+        - file: chapters/21-options.md
+    - title: Part VI · Two projects
       children:
-        - file: capitulos/22-cuestionario.md
-        - file: capitulos/23-visualizador.md
+        - file: chapters/22-quiz.md
+        - file: chapters/23-viewer.md
 site:
   template: book-theme
-  # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.
   nav:
+    - title: Español
+      url: https://typescript.antonychanes.com
     - title: antonychanes.com
       url: https://antonychanes.com
   options:
-    # La vuelta al hub se abre en la misma pestaña (sin icono de enlace externo).
     internal_domains: antonychanes.com
-    # Logo de AC Institut (marca 0.4.0, copia de ac-institut/marca/svg; no se redibuja), como en los otros libros
     logo: estilo/acinstitut-linea.svg
     logo_dark: estilo/acinstitut-linea-blanco.svg
     logo_text: TypeScript
