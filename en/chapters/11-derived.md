@@ -66,7 +66,7 @@ What will happen to each field?
 ```
 
 ```{anywidget} ../widgets/maquina.mjs
-{"archivo":"datos/calculos/11-derived-2.json","titulo":"One is left out","etiqueta":"2 · Omit","idea":"To omit is to leave out.",
+{"archivo":"datos/calculos/11-derived-2.json","titulo":"One is left out","etiqueta":"2 · Omit","idea":"`Omit` means “leave out”.",
 "notas":{"0":"The same three fields.","1":"The name gets through.","2":"The email doesn't.","3":"The grade does.","fin":"`Public` has no `email`. If someone writes it by mistake, it doesn't compile."}}
 ```
 

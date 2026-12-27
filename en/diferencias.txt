@@ -9,3 +9,7 @@
 06-narrowing.md | texto | Los precios con coma son los de clientes de España.
 06-narrowing.md | texto | turrón → fudge.
 10-generics.md | texto | «Platero y yo» → Don Quixote.
+11-derived.md | texto | Los palos de la baraja española (oros, copas…) → hearts, diamonds, clubs, spades. El correo de ejemplo usa el dominio reservado .example.
+14-erasing.md | texto | «Todos los visualizadores tienen dos botones» → “many of the viewers”: solo los tiene el de las fichas (sabe.mjs).
+15-boundary.md | texto | Ejercicio 4: se dice para qué es el replace de la coma.
+16-waiting.md | texto | «await solo se puede usar en una función async» → “or directly in a module”: el propio capítulo lo usa suelto en el ejemplo de allSettled.
