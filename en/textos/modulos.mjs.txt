@@ -1,0 +1,12 @@
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+? "se rompe" : li.has(a) ? "listo" : ab.has(a) ? "leído, espera" : "sin abrir"⟹? "breaks" : li.has(a) ? "ready" : ab.has(a) ? "read, waiting" : "not opened"
+aria-label="Qué archivo importa a cuál"⟹aria-label="Which file imports which"
+abre: "se abre y se lee", ya: "sigue leyéndose", prepara: "se ejecuta", fin: "final"⟹abre: "opened and read", ya: "still being read", prepara: "running", fin: "end"
+<span>Quién necesita a quién</span>⟹<span>Who needs whom</span>
+"ejecutar" : "abrir"⟹"run" : "open"
+<h6>Lo que escribe</h6>⟹<h6>What it prints</h6>
+"Paso " + (k + 1) + " de " + (ULT + 1)⟹"Step " + (k + 1) + " of " + (ULT + 1)
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

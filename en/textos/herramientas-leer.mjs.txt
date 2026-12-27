@@ -1,0 +1,5 @@
+typeof v.tipo === "string" ? { etiqueta: v.tipo }⟹typeof v.kind === "string" ? { etiqueta: v.kind }
+"una función"⟹"a function"
+"función sin nombre"⟹"unnamed function"
+/^(16-esperar-[2-5]|17-|21-)/⟹/^(16-waiting-[2-5]|17-|21-)/
+=la sonda

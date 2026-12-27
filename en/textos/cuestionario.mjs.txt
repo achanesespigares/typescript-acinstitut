@@ -1,0 +1,44 @@
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+aria-label="Los tres estados y las acciones que llevan de uno a otro"⟹aria-label="The three states and the actions that lead from one to another"
+data-f="responde" d=⟹data-f="answer" d=
+data-f="responde" x="198" y="33">responde<⟹data-f="answer" x="198" y="33">answer<
+data-f="sigue" d=⟹data-f="continue" d=
+data-f="sigue" x="198" y="84">sigue<⟹data-f="continue" x="198" y="84">continue<
+>si quedan preguntas<⟹>if there are more<
+y="126">sigue<⟹y="126">continue<
+>si no quedan<⟹>if there are none<
+data-f="otraVez" d=⟹data-f="again" d=
+data-f="otraVez" x="150" y="172">otraVez<⟹data-f="again" x="150" y="172">again<
+data-n="preguntando"⟹data-n="asking"
+>preguntando<⟹>asking<
+data-n="corregida"⟹data-n="graded"
+>corregida<⟹>graded<
+data-n="final"⟹data-n="finished"
+>final<⟹>finished<
+preguntas = M.leePreguntas(JSON.parse(M.texto))⟹preguntas = M.readQuestions(JSON.parse(M.texto))
+M.EMPIEZA⟹M.START
+<span>La página</span><span>tócala</span>⟹<span>The page</span><span>try it</span>
+<span>El mapa</span><span>estás en el de color</span>⟹<span>The map</span><span>you are at the colored one</span>
+<h6>El estado</h6>⟹<h6>The state</h6>
+<h6>Las acciones. Pulsa una para volver a ese momento</h6>⟹<h6>The actions. Press one to go back to that moment</h6>
+M.siguiente(⟹M.next(
+accion.tipo === "responde" ? estado.acierto ? "bien" : "mal" : accion.tipo === "sigue" && estado.fase === "final" ? "final" : accion.tipo, flecha: accion.tipo === "sigue" && estado.fase === "final" ? "acaba" : accion.tipo⟹accion.kind === "answer" ? estado.correct ? "bien" : "mal" : accion.kind === "continue" && estado.phase === "finished" ? "final" : accion.kind, flecha: accion.kind === "continue" && estado.phase === "finished" ? "acaba" : accion.kind
+M.pinta(⟹M.draw(
+p.estado.fase ?⟹p.estado.phase ?
+"empieza" : c.accion.tipo === "responde" ? "responde " + JSON.stringify(c.accion.respuesta) : c.accion.tipo⟹"start" : c.accion.kind === "answer" ? "answer " + JSON.stringify(c.accion.answer) : c.accion.kind
+>Como estaba<⟹>As it was<
+<span>preguntas.json</span><span>escribe aquí</span>⟹<span>questions.json</span><span>type here</span>
+aria-label="preguntas.json"⟹aria-label="questions.json"
+<span>leePreguntas</span>⟹<span>readQuestions</span>
+preguntas = M.leePreguntas(dato)⟹preguntas = M.readQuestions(dato)
+"no pasa"⟹"doesn't get through"
+preguntas.map(p => p.tipo)⟹preguntas.map(p => p.kind)
+" pregunta" : " preguntas"⟹" question" : " questions"
+"(opciones|buena)"⟹"(choices|right)"
+Cargando el cuestionario…⟹Loading the quiz…
+import(u("juego.js")), import(u("pinta.js")), import(u("preguntas.js")), fetch(u("preguntas.json"))⟹import(u("game.js")), import(u("draw.js")), import(u("questions.js")), fetch(u("questions.json"))
+new Error("preguntas.json: "⟹new Error("questions.json: "
+"No se ha podido cargar el cuestionario: "⟹"The quiz could not be loaded: "
+# aviso para quien mantiene el libro
+=La rotura «
+=no encuentra su trozo

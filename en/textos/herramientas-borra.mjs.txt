@@ -1,0 +1,4 @@
+"14-borrar-1", "14-borrar-2"⟹"14-erasing-1", "14-erasing-2"
+# avisos para quien mantiene el libro, no los ve el lector
+=no ha dejado los huecos
+=no hacen lo mismo

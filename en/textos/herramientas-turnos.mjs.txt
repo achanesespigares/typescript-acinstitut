@@ -1,0 +1,3 @@
+"16-esperar-2", "16-esperar-3", "16-esperar-4", "16-esperar-5", "17-bucle-1", "17-bucle-2", "17-bucle-3", "17-bucle-4"⟹"16-waiting-2", "16-waiting-3", "16-waiting-4", "16-waiting-5", "17-event-loop-1", "17-event-loop-2", "17-event-loop-3", "17-event-loop-4"
+=con el reloj de verdad escribe otra cosa
+=pasos ·

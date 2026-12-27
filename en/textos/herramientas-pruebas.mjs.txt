@@ -1,0 +1,12 @@
+"programas/20-pruebas"⟹"programas/20-testing"
+bueno = readFileSync(join(DE, "leeNota.ts"), "utf8"), pruebas = readFileSync(join(DE, "leeNota.test.ts"), "utf8")⟹bueno = readFileSync(join(DE, "readGrade.ts"), "utf8"), pruebas = readFileSync(join(DE, "readGrade.test.ts"), "utf8")
+["La buena", s => s], ["Sin quitar la coma", s => s.replace('Number(texto.replace(",", "."))', "Number(texto)")], ["Un signo cambiado"⟹["The good one", s => s], ["Leaving the comma in", s => s.replace('Number(text.replace(",", "."))', "Number(text)")], ["One sign changed"
+["Sin mirar la casilla vacía", s => s.replace(/ {2}if \(texto⟹["Not checking the empty box", s => s.replace(/ {2}if \(text
+["Sin tope"⟹["No upper limit"
+["Sin mirar qué ha salido"⟹["Not checking what came out"
+nombre !== "La buena"⟹nombre !== "The good one"
+writeFileSync(join(dir, "leeNota.ts"), copia); writeFileSync(join(dir, "leeNota.test.ts"), pruebas)⟹writeFileSync(join(dir, "readGrade.ts"), copia); writeFileSync(join(dir, "readGrade.test.ts"), pruebas)
+"datos/pruebas/20-pruebas.json"⟹"datos/pruebas/20-testing.json"
+programa: "leeNota.ts"⟹programa: "readGrade.ts"
+=no ha cambiado nada
+=la buena no pasa sus pruebas

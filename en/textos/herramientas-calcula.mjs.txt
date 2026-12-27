@@ -1,0 +1,24 @@
+"10-genericos-2", modo: "llamadas", regla: "primero"⟹"10-generics-2", modo: "llamadas", regla: "first"
+"10-genericos-3", modo: "llamadas", regla: "cambia"⟹"10-generics-3", modo: "llamadas", regla: "change"
+"10-genericos-4", modo: "llamadas", regla: "mejores"⟹"10-generics-4", modo: "llamadas", regla: "best"
+"11-derivados-1", modo: "objeto", fuente: "Alumno", aplica: "Partial<$>", regla: "Cambio"⟹"11-derived-1", modo: "objeto", fuente: "Student", aplica: "Partial<$>", regla: "Change"
+"11-derivados-2", modo: "objeto", fuente: "Alumno", aplica: 'Omit<$, "correo">', regla: "Publico"⟹"11-derived-2", modo: "objeto", fuente: "Student", aplica: 'Omit<$, "email">', regla: "Public"
+"11-derivados-3", modo: "pasos", regla: "Alumno", pasos: ["keyof Alumno", 'Alumno["nota"]', "Alumno[keyof Alumno]"]⟹"11-derived-3", modo: "pasos", regla: "Student", pasos: ["keyof Student", 'Student["grade"]', "Student[keyof Student]"]
+"11-derivados-4", modo: "pasos", regla: "Talla", pasos: ["typeof TALLAS", "(typeof TALLAS)[0]", "(typeof TALLAS)[number]"]⟹"11-derived-4", modo: "pasos", regla: "Size", pasos: ["typeof SIZES", "(typeof SIZES)[0]", "(typeof SIZES)[number]"]
+"11-derivados-5", modo: "llamadas", regla: "dame"⟹"11-derived-5", modo: "llamadas", regla: "get"
+"12-condicionales-1"⟹"12-conditional-1"
+"SinNada<$>", regla: "SinNada"⟹"Something<$>", regla: "Something"
+"12-condicionales-2"⟹"12-conditional-2"
+["Entra", "Escribe", "Foto", "Sale"], aplica: "Solo<$, { texto: string }>", regla: "Solo", cambia: { U: "{ texto: string }" }⟹["Join", "Write", "Photo", "Leave"], aplica: "Only<$, { text: string }>", regla: "Only", cambia: { U: "{ text: string }" }
+"12-condicionales-3"⟹"12-conditional-3"
+"Dentro<$>", regla: "Dentro"⟹"Inside<$>", regla: "Inside"
+"12-condicionales-4"⟹"12-conditional-4"
+"Lista<$>", regla: "Lista"⟹"List<$>", regla: "List"
+"13-mapeados-1", modo: "objeto", fuente: "Alumno", aplica: "Opcional<$>", regla: "Opcional"⟹"13-mapped-1", modo: "objeto", fuente: "Student", aplica: "Optional<$>", regla: "Optional"
+"13-mapeados-2", modo: "objeto", fuente: "Alumno", aplica: "Formulario<$>", regla: "Formulario"⟹"13-mapped-2", modo: "objeto", fuente: "Student", aplica: "Form<$>", regla: "Form"
+"13-mapeados-3", modo: "objeto", fuente: "Alumno", aplica: "Avisos<$>", regla: "Avisos"⟹"13-mapped-3", modo: "objeto", fuente: "Student", aplica: "Alerts<$>", regla: "Alerts"
+"13-mapeados-4", modo: "objeto", fuente: "Partida", aplica: "SoloDatos<$>", regla: "SoloDatos"⟹"13-mapped-4", modo: "objeto", fuente: "Game", aplica: "DataOnly<$>", regla: "DataOnly"
+# lo que no ve el lector
+=sí
+=no es un tipo condicional
+=el total no es la unión

@@ -1,0 +1,6 @@
+{ de: "votos.ts", estado: "votos", html: '<p id="cuenta"></p>\n<button id="boton">Me gusta</button>' }⟹{ de: "votes.ts", estado: "votes", html: '<p id="count"></p>\n<button id="button">I like it</button>' }
+{ de: "notas.ts", estado: "estado", html: '<form id="formulario">\n  <label for="casilla">Nota</label>\n  <input id="casilla" autocomplete="off">\n  <button>Añadir</button>\n</form>\n<p id="aviso"></p>\n<p id="lista"></p>\n<p id="media"></p>' }⟹{ de: "grades.ts", estado: "state", html: '<form id="form">\n  <label for="box">Grade</label>\n  <input id="box" autocomplete="off">\n  <button>Add</button>\n</form>\n<p id="notice"></p>\n<p id="list"></p>\n<p id="average"></p>' }
+carpeta: "23-visualizador", de: "visualizador.mts"⟹carpeta: "23-viewer", de: "viewer.mts"
+"datos/proyectos/23-grabacion.json"⟹"datos/proyectos/23-recording.json"
+carpeta: "19-pagina"⟹carpeta: "19-page"
+=}, el: document.querySelector

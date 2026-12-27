@@ -1,0 +1,12 @@
+["22-cuestionario", "23-visualizador"]⟹["22-quiz", "23-viewer"]
+join(TMP, "22-cuestionario")⟹join(TMP, "22-quiz")
+"graba.ts"], join(TMP, "23-visualizador")⟹"record.ts"], join(TMP, "23-viewer")
+["juego.js", "pinta.js", "preguntas.js", "preguntas.json"]⟹["game.js", "draw.js", "questions.js", "questions.json"]
+"22-cuestionario/web/"⟹"22-quiz/web/"
+"23-visualizador/web/visualizador.mjs"⟹"23-viewer/web/viewer.mjs"
+"23-visualizador/grabacion.json"⟹"23-viewer/recording.json"
+"datos/proyectos/23-grabacion.json"⟹"datos/proyectos/23-recording.json"
+"capitulos/23-visualizador.md"⟹"chapters/23-viewer.md"
+'{"grabacion":'⟹'{"recording":'
+=mini.mjs tiene que ir en un solo archivo
+=la grabación del capítulo 23

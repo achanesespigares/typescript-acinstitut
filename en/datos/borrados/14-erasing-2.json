@@ -1,0 +1,1 @@
+{"programa":"14-erasing-2.ts","node":"v22.24.0","antes":"const text = '{ \"name\": \"Ana\", \"grade\": \"9\" }';\nconst ana = JSON.parse(text) as { name: string; grade?: number };\nconst grade: number = ana.grade!;\nconsole.log(grade + 1);","borrado":[[77,112],[125,133],[145,146]],"escribe":["91"]}

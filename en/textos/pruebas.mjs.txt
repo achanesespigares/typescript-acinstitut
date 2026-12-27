@@ -1,0 +1,15 @@
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+>Con una sola prueba<⟹>With a single test<
+title="Di tú qué pruebas fallarán">Predicción⟹title="Say which tests will fail">Prediction
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+"**Dilo tú.** Toca las pruebas que van a fallar con este cambio. Después, «Comprobar»."⟹"**Your turn.** Tap the tests that are going to fail with this change. Then, “Check”."
+"**Justo.** " : "**Casi.** Mira cuáles han fallado. "⟹"**Exactly.** " : "**Almost.** Look at which ones failed. "
+ps.length - malas + " de " + ps.length⟹ps.length - malas + " of " + ps.length
+"no está" : p.bien ? "bien" : "falla"⟹"not here" : p.bien ? "passes" : "fails"
+"esperaba " + esc(p.espera) + ", sale "⟹"expected " + esc(p.espera) + ", got "
+"Todo en verde, y está bien." : malas ? "Cazado." : "Todo en verde, y **está roto**."⟹"All green, and all is well." : malas ? "Caught." : "All green, and **it's broken**."
+"Versión " + (k + 1) + " de "⟹"Version " + (k + 1) + " of "
+tapado ? "Comprobar" : "Paso ▶"⟹tapado ? "Check" : "Step ▶"
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

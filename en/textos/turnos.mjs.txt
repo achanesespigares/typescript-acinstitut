@@ -1,0 +1,27 @@
+|| "línea " + (D.cosas⟹|| "line " + (D.cosas
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+title="Di tú qué se escribe antes de verlo">Predicción⟹title="Say what gets printed before you see it">Prediction
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+(p.fin ? "final" : p.l ? "línea " + p.l : "esperando")⟹(p.fin ? "end" : p.l ? "line " + p.l : "waiting")
+<h6>Lo que escribe</h6>⟹<h6>What it prints</h6>
+<span>El reloj</span>⟹<span>The clock</span>
+<h6>El programa<span>⟹<h6>The program<span>
+"ha estado ocupado"⟹"has been busy"
+"aún no se ha pedido"⟹"not requested yet"
+"le tocaba a los " + x.vence + " ms" : "acabó a los " + x.hasta + " ms"⟹"was due at " + x.vence + " ms" : "finished at " + x.hasta + " ms"
+"lista, y nadie la atiende" : "esperando"⟹"ready, and nobody attends to it" : "waiting"
+"Nadie: ha terminado"⟹"Nobody: it is over"
+"El programa principal"⟹"The main program"
+tarea: "una tarea", micro: "una microtarea"⟹tarea: "a task", micro: "a microtask"
+<span>Los turnos</span>⟹<span>The turns</span>
+<h6>Ahora le toca a</h6>⟹<h6>Whose turn it is now</h6>
+<h6>Microtareas: se vacía entera</h6>⟹<h6>Microtasks: the whole queue is emptied</h6>
+<h6>Tareas: de una en una</h6>⟹<h6>Tasks: one at a time</h6>
+"**Dilo tú.** ¿Qué se escribe ahora?"⟹"**Your turn.** What gets printed now?"
+"**Justo.** "⟹"**Exactly.** "
+"**Casi.** Es «" + bien + "». "⟹"**Almost.** It is “" + bien + "”. "
+"Paso " + (k + 1) + " de " + (ULT + 1)⟹"Step " + (k + 1) + " of " + (ULT + 1)
+tapado ? "Verlo" : "Paso ▶"⟹tapado ? "See it" : "Step ▶"
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

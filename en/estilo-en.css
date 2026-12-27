@@ -1,0 +1,15 @@
+
+/* Edición en inglés: el enlace «Español» (al libro original, <libro>.antonychanes.com) va sin el monograma, que es de la
+   vuelta al hub; en el móvil se queda en «ES». Lo añade construye.py al final de estilo/ac-institut.css. */
+.myst-top-nav-item a[href*=".antonychanes.com"]::before, .myst-primary-sidebar-topnav a[href*=".antonychanes.com"]::before{ content:none; }
+@media (max-width:1023px){
+  div:has(> .myst-top-nav-item a[href*=".antonychanes.com"]){ display:flex !important; align-items:center; }
+  /* con dos enlaces, del hub solo queda el monograma (el nombre sigue para los lectores de pantalla) */
+  .myst-top-nav-item a[href*="/antonychanes.com"]{ font-size:0; }
+  .myst-top-nav-item a[href*="/antonychanes.com"]::before{ margin-right:0; }
+}
+@media (max-width:520px){
+  div:has(> .myst-top-nav-item a[href*=".antonychanes.com"]) > .myst-top-nav-item{ margin:0; }
+  .myst-top-nav-item a[href*="antonychanes.com"]{ margin:0; padding:.5rem .25rem; }
+  .myst-top-nav-item a[href*=".antonychanes.com"]::after{ content:"ES"; font-size:.85rem; font-weight:600; }
+}

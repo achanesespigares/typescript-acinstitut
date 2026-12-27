@@ -1,0 +1,23 @@
+llamadas: ["La llamada", "Los huecos", "Lo que devuelve"], union: ["Entra", "¿Cabe?", "Sale"], objeto: ["El campo que entra", "", "El campo que sale"], pasos: ["Lo que escribes", "", "Lo que es"]⟹llamadas: ["The call", "The blanks", "What it returns"], union: ["In", "Does it fit?", "Out"], objeto: ["The field that goes in", "", "The field that comes out"], pasos: ["What you write", "", "What it is"]
+"no compila" : p.sale === null ? "nada"⟹"doesn't compile" : p.sale === null ? "nothing"
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+title="Di tú qué sale antes de verlo">Predicción⟹title="Say what comes out before you see it">Prediction
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+Pulsa «Paso» y pasa la primera pieza.⟹Press “Step” and send the first piece through.
+Y esto es todo junto.⟹And this is everything together.
+Esta no compila.⟹This one doesn't compile.
+"`: no sale nada."⟹"`: nothing comes out."
+"`: sale `"⟹"`: out comes `"
+<span>La regla</span>⟹<span>The rule</span>
+(p.cabe ? "Sí" : "No")⟹(p.cabe ? "Yes" : "No")
+"**Dilo tú.** ¿Qué sale de aquí? Toca una respuesta."⟹"**Your turn.** What comes out of here? Tap an answer."
+"**Justo.** "⟹"**Exactly.** "
+"**Casi.** Habías dicho `"⟹"**Almost.** You said `"
+<span>Lo que contesta el compilador</span><span>antes de ejecutar</span>⟹<span>What the compiler answers</span><span>before running</span>
+"¿Cabe en "⟹"Does it fit in "
+<h6>Todo junto</h6>⟹<h6>Everything together</h6>
+"Paso " + (k + 1) + " de " + (ULT + 1)⟹"Step " + (k + 1) + " of " + (ULT + 1)
+tapado ? "Verlo" : "Paso ▶"⟹tapado ? "See it" : "Step ▶"
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

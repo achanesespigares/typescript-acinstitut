@@ -1,0 +1,35 @@
+" y " + xs.at(-1)⟹" and " + xs.at(-1)
+error: "un error", string: "un texto", number: "un número", lista: "una lista", boolean: "sí o no", object: "un objeto"⟹error: "an error", string: "a string", number: "a number", lista: "a list", boolean: "yes or no", object: "an object"
+aria-label="Qué quieres ver"⟹aria-label="What do you want to see"
+El compilador lee</button>⟹The compiler reads</button>
+El programa corre</button>⟹The program runs</button>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+title="Di tú qué fichas caen antes de verlo">Predicción⟹title="Say which tiles fall before you see it">Prediction
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+Aquí se para. El programa **no compila**.⟹This is where it stops. The program **doesn't compile**.
+"El programa se ha parado a la mitad. El compilador ya lo había dicho."⟹"The program stopped halfway. The compiler had already said so."
+"El programa se ha parado a la mitad. Y el compilador no había avisado."⟹"The program stopped halfway. And the compiler had given no warning."
+Se acabó el programa.⟹The program is over.
+El compilador ha llegado al final sin una queja.⟹The compiler got to the end without a single complaint.
+"` vale `"⟹"` is `"
+Aquí solo se aprende la función. Todavía no se ejecuta.⟹Here the function is only learned. It doesn't run yet.
+"Se ejecuta la línea " + s.linea + "."⟹"Line " + s.linea + " runs."
+"El compilador lee la línea "⟹"The compiler reads line "
+"línea " + s.linea⟹"line " + s.linea
+: "final") + '</span></div><pre class="sb-cod"⟹: "end") + '</span></div><pre class="sb-cod"
+<span>El compilador dice</span>⟹<span>The compiler says</span>
+<span>Lo que sabe aquí</span><span>antes de ejecutar</span>⟹<span>What it knows here</span><span>before running</span>
+"no existe aquí" : "todavía no existe"⟹"doesn't exist here" : "doesn't exist yet"
+¿qué puede ser?⟹what can it be?
+<span>Lo que hay aquí</span><span>al ejecutar</span>⟹<span>What is here</span><span>while running</span>
+"ya no existe" : "no existe aquí"⟹"no longer exists" : "doesn't exist here"
+<h6>Lo que escribe</h6>⟹<h6>What it prints</h6>
+"**Dilo tú.** Toca las fichas que ya no pueden ser en la línea "⟹"**Your turn.** Tap the tiles that are no longer possible on line "
+". Después, pulsa «Comprobar»."⟹". Then press “Check”."
+"**Casi.** Fíjate en "⟹"**Almost.** Look at "
+"**Justo.** "⟹"**Exactly.** "
+"Paso " + (k + 1) + " de " + P.length⟹"Step " + (k + 1) + " of " + P.length
+tapado ? "Comprobar" : "Paso ▶"⟹tapado ? "Check" : "Step ▶"
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

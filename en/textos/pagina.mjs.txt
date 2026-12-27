@@ -1,0 +1,16 @@
+aria-label="Paso anterior"⟹aria-label="Previous step"
+sigue">Paso ▶⟹sigue">Step ▶
+>Volver a la página<⟹>Back to the page<
+title="Si lo quitas, la página funciona sin pararse">Cámara lenta⟹title="Turn it off and the page runs without stopping">Slow motion
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+<span>La página</span>⟹<span>The page</span>
+<h6>El estado</h6>⟹<h6>The state</h6>
+"todavía no existe"⟹"doesn't exist yet"
+"Toca la página."⟹"Use the page."
+"Ha acabado. Vuelve a la página y prueba otra cosa."⟹"It's done. Go back to the page and try something else."
+"Línea " + p.l⟹"Line " + p.l
+"línea " + p.l : "ha acabado" : "esperando"⟹"line " + p.l : "done" : "waiting"
+"una foto de ese momento" : "tócala"⟹"a snapshot of that moment" : "try it"
+"Paso " + (k + 1) + " de " + cinta.length⟹"Step " + (k + 1) + " of " + cinta.length
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("

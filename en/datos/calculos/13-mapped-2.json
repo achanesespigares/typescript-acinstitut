@@ -1,0 +1,1 @@
+{"programa":"13-mapped-2.ts","typescript":"7.1.2","modo":"objeto","regla":"type Form<T> = { [K in keyof T]: string };","piezas":[{"entra":"name: string","sale":"name: string"},{"entra":"email: string","sale":"email: string"},{"entra":"grade: number","sale":"grade: string"}],"total":"{ name: string; email: string; grade: string; }"}

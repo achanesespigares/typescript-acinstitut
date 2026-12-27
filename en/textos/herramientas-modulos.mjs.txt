@@ -1,0 +1,2 @@
+"18-modulos-1": "principal.ts", "18-modulos-2": "menu.ts"⟹"18-modules-1": "main.ts", "18-modules-2": "menu.ts"
+=sin marcas escribe otra cosa

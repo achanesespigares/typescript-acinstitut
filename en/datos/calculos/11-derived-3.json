@@ -1,0 +1,1 @@
+{"programa":"11-derived-3.ts","typescript":"7.1.2","modo":"pasos","regla":"type Student = { name: string; email: string; grade: number };","piezas":[{"entra":"keyof Student","sale":"\"email\" | \"grade\" | \"name\""},{"entra":"Student[\"grade\"]","sale":"number"},{"entra":"Student[keyof Student]","sale":"string | number"}]}

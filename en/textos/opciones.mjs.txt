@@ -1,0 +1,11 @@
+>Todas<⟹>All<
+>Ninguna<⟹>None<
+>Como viene<⟹>As it comes<
+title="Pantalla completa, para clase">Proyectar⟹title="Full screen, for class">Present
+<h6>Lo que dice el compilador</h6>⟹<h6>What the compiler says</h6>
+<span>Los interruptores</span>⟹<span>The switches</span>
+" error" : " errores") : "ni una queja"⟹" error" : " errors") : "not one complaint"
+<b>Línea "⟹<b>Line "
+<p>Nada. Compila, y los fallos siguen ahí.</p>⟹<p>Nothing. It compiles, and the bugs are still there.</p>
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
