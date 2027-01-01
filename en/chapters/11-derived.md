@@ -167,7 +167,7 @@ The same function returns different types depending on what you ask for, and it 
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"sql","ruta":"/capitulos/vistas","texto":"A table worked out from another one."},
+{"libro":"sql","ruta":"/en/chapters/views","texto":"A table worked out from another one."},
 {"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Keys and values, when the program runs."}
 ]}
 ```

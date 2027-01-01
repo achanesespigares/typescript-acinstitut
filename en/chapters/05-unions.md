@@ -179,9 +179,9 @@ The first one is usually better. If you get the size wrong, the error shows up r
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/enum","texto":"The closed list, with a name of its own."},
-{"libro":"haskell","ruta":"/capitulos/maybe-either","texto":"“A value or nothing”, with Maybe."},
-{"libro":"c","ruta":"/capitulos/struct","texto":"C has a union too, but it's something else: sharing the same piece of memory."}
+{"libro":"rust","ruta":"/en/chapters/enums","texto":"The closed list, with a name of its own."},
+{"libro":"haskell","ruta":"/en/chapters/maybe-either","texto":"“A value or nothing”, with Maybe."},
+{"libro":"c","ruta":"/en/chapters/struct","texto":"C has a union too, but it's something else: sharing the same piece of memory."}
 ]}
 ```
 

@@ -166,9 +166,9 @@ That's how the “doesn't compile” statements in this book are checked.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"haskell","ruta":"/capitulos/quickcheck","texto":"Tests that make up the data themselves."},
+{"libro":"haskell","ruta":"/en/chapters/quickcheck","texto":"Tests that make up the data themselves."},
 {"libro":"python","ruta":"/en/chapters/testing-and-debugging","texto":"Testing and debugging, in Python."},
-{"libro":"go","ruta":"/capitulos/pruebas","texto":"Tests in Go, which come with the language."}
+{"libro":"go","ruta":"/en/chapters/testing","texto":"Tests in Go, which come with the language."}
 ]}
 ```
 

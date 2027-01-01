@@ -142,7 +142,7 @@ The list exists when the program runs. The type is erased. Each thing in its pla
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/how-python-works","texto":"What Python does with your file before running it."},
-{"libro":"c","ruta":"/capitulos/compilar","texto":"In C, types decide how many bytes each thing takes up."}
+{"libro":"c","ruta":"/en/chapters/compiling","texto":"In C, types decide how many bytes each thing takes up."}
 ]}
 ```
 

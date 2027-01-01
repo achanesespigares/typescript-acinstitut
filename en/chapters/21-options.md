@@ -164,8 +164,8 @@ And write down the reason. Whoever reads it a year from now won't know why. It w
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"c","ruta":"/capitulos/sanitizers","texto":"In C, the switches that bring memory bugs into view."},
-{"libro":"cpp","ruta":"/capitulos/pruebas","texto":"Tests and compiler warnings, in C++."}
+{"libro":"c","ruta":"/en/chapters/sanitizers","texto":"In C, the switches that bring memory bugs into view."},
+{"libro":"cpp","ruta":"/en/chapters/testing","texto":"Tests and compiler warnings, in C++."}
 ]}
 ```
 

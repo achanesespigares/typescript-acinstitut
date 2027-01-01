@@ -182,7 +182,7 @@ The code is in [the repository](https://github.com/achanesespigares/typescript-a
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/testing-and-debugging","texto":"Looking inside a program that fails."},
-{"libro":"haskell","ruta":"/capitulos/quickcheck","texto":"Checking an invariant with hundreds of values."}
+{"libro":"haskell","ruta":"/en/chapters/quickcheck","texto":"Checking an invariant with hundreds of values."}
 ]}
 ```
 

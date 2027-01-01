@@ -147,8 +147,8 @@ Types are there so that the program can be understood. If they complicate it, th
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"haskell","ruta":"/capitulos/map-filter","texto":"map and filter, with actual lists."},
-{"libro":"rust","ruta":"/capitulos/traits","texto":"Asking the compiler to write code for you."},
+{"libro":"haskell","ruta":"/en/chapters/map-filter","texto":"map and filter, with actual lists."},
+{"libro":"rust","ruta":"/en/chapters/traits","texto":"Asking the compiler to write code for you."},
 {"libro":"python","ruta":"/en/chapters/dictionaries","texto":"Going through the keys of a dictionary, when the program runs."}
 ]}
 ```

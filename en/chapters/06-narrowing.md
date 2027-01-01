@@ -242,8 +242,8 @@ TypeError: price.replace is not a function
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/option","texto":"A value that may be missing, and that you have to open before using it."},
-{"libro":"haskell","ruta":"/capitulos/maybe-either","texto":"The same thing, with Maybe: the type says there may be nothing."},
+{"libro":"rust","ruta":"/en/chapters/option","texto":"A value that may be missing, and that you have to open before using it."},
+{"libro":"haskell","ruta":"/en/chapters/maybe-either","texto":"The same thing, with Maybe: the type says there may be nothing."},
 {"libro":"python","ruta":"/en/chapters/conditionals","texto":"The same old if, in Python."}
 ]}
 ```

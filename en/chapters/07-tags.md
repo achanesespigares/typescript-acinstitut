@@ -185,8 +185,8 @@ The tag doesn't have to be called `kind` or be a string, either. Any common fiel
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/enum","texto":"The language writes the tag, and match forces you to deal with every case."},
-{"libro":"haskell","ruta":"/capitulos/maybe-either","texto":"Either: one thing or the other, each with its name."},
+{"libro":"rust","ruta":"/en/chapters/enums","texto":"The language writes the tag, and match forces you to deal with every case."},
+{"libro":"haskell","ruta":"/en/chapters/maybe-either","texto":"Either: one thing or the other, each with its name."},
 {"libro":"python","ruta":"/en/chapters/dictionaries","texto":"A JavaScript object is a lot like a dictionary."}
 ]}
 ```

@@ -175,9 +175,9 @@ const pair: [string, number] = ["Ana", 9];
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"sql","ruta":"/capitulos/restricciones","texto":"The office of a database: if something is missing, it doesn't get in."},
-{"libro":"rust","ruta":"/capitulos/struct","texto":"The same card, with a single owner."},
-{"libro":"mojo","ruta":"/capitulos/listas","texto":"How a list grows on the inside."}
+{"libro":"sql","ruta":"/en/chapters/constraints","texto":"The office of a database: if something is missing, it doesn't get in."},
+{"libro":"rust","ruta":"/en/chapters/structs","texto":"The same card, with a single owner."},
+{"libro":"mojo","ruta":"/en/chapters/lists","texto":"How a list grows on the inside."}
 ]}
 ```
 

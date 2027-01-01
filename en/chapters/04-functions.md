@@ -170,8 +170,8 @@ On a web page this happens all the time: “when someone clicks this button, do 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/functions","texto":"The same thing, with nobody checking the sign."},
-{"libro":"haskell","ruta":"/capitulos/maybe-either","texto":"A language where “there may be nothing” is always on the sign."},
-{"libro":"mojo","ruta":"/capitulos/funciones","texto":"The sign also says whether the function can fail."}
+{"libro":"haskell","ruta":"/en/chapters/maybe-either","texto":"A language where “there may be nothing” is always on the sign."},
+{"libro":"mojo","ruta":"/en/chapters/functions","texto":"The sign also says whether the function can fail."}
 ]}
 ```
 

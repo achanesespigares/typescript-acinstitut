@@ -145,8 +145,8 @@ A circle made only of **types** does no harm: when the program runs, those arrow
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/modules","texto":"Python's modules, and what happens when you import them."},
-{"libro":"go","ruta":"/capitulos/paquetes","texto":"In Go, a circle of packages doesn't compile."},
-{"libro":"haskell","ruta":"/capitulos/modulos","texto":"Exporting only what you want to be seen."}
+{"libro":"go","ruta":"/en/chapters/packages","texto":"In Go, a circle of packages doesn't compile."},
+{"libro":"haskell","ruta":"/en/chapters/modules","texto":"Exporting only what you want to be seen."}
 ]}
 ```
 

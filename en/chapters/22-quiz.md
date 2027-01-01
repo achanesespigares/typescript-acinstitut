@@ -194,8 +194,8 @@ Elm is a small language, just for web pages. It made this way of organizing them
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"haskell","ruta":"/capitulos/io","texto":"The calculations on one side. What touches the world, on the other."},
-{"libro":"r","ruta":"/capitulos/shiny","texto":"A page that responds, made with R."}
+{"libro":"haskell","ruta":"/en/chapters/io","texto":"The calculations on one side. What touches the world, on the other."},
+{"libro":"r","ruta":"/en/chapters/shiny","texto":"A page that responds, made with R."}
 ]}
 ```
 

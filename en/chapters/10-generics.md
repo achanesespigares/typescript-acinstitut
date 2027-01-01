@@ -179,9 +179,9 @@ Count how many times the letter appears. If it's one, it isn't needed.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/genericos","texto":"The same blanks, in square brackets."},
-{"libro":"cpp","ruta":"/capitulos/plantillas","texto":"Templates: the compiler writes one function for each type."},
-{"libro":"haskell","ruta":"/capitulos/tipos","texto":"Where blanks are the normal thing, and are written in lowercase."}
+{"libro":"go","ruta":"/en/chapters/generics","texto":"The same blanks, in square brackets."},
+{"libro":"cpp","ruta":"/en/chapters/templates","texto":"Templates: the compiler writes one function for each type."},
+{"libro":"haskell","ruta":"/en/chapters/types","texto":"Where blanks are the normal thing, and are written in lowercase."}
 ]}
 ```
 

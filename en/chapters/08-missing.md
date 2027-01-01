@@ -170,9 +170,9 @@ It's a cousin of the `as` in chapter 6: it doesn't fix anything, it just keeps t
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/option","texto":"Option: the box that may arrive empty."},
-{"libro":"haskell","ruta":"/capitulos/maybe-either","texto":"Maybe, and how to chain steps that can fail."},
-{"libro":"sql","ruta":"/capitulos/where","texto":"NULL, in tables: neither zero nor an empty string."}
+{"libro":"rust","ruta":"/en/chapters/option","texto":"Option: the box that may arrive empty."},
+{"libro":"haskell","ruta":"/en/chapters/maybe-either","texto":"Maybe, and how to chain steps that can fail."},
+{"libro":"sql","ruta":"/en/chapters/where","texto":"NULL, in tables: neither zero nor an empty string."}
 ]}
 ```
 

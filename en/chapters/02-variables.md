@@ -177,8 +177,8 @@ And with money, a time-honored habit: count in cents, which are whole numbers.
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/variables-assignment","texto":"In Python, a variable is a name stuck onto a piece of data."},
-{"libro":"rust","ruta":"/capitulos/variables","texto":"Here the normal thing is not to change, and you have to ask permission."},
-{"libro":"mojo","ruta":"/capitulos/variables","texto":"The same inference, and you also see how much room each piece of data takes up."}
+{"libro":"rust","ruta":"/en/chapters/variables","texto":"Here the normal thing is not to change, and you have to ask permission."},
+{"libro":"mojo","ruta":"/en/chapters/variables","texto":"The same inference, and you also see how much room each piece of data takes up."}
 ]}
 ```
 

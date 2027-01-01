@@ -164,8 +164,8 @@ And it also works in functions that don't return anything, where the other warni
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/exceptions","texto":"Catching an error, and knowing which one."},
-{"libro":"rust","ruta":"/capitulos/enum","texto":"When the language forces you to deal with every case."},
-{"libro":"go","ruta":"/capitulos/errores","texto":"Another way: the error is just one more value that gets returned."}
+{"libro":"rust","ruta":"/en/chapters/enums","texto":"When the language forces you to deal with every case."},
+{"libro":"go","ruta":"/en/chapters/errors","texto":"Another way: the error is just one more value that gets returned."}
 ]}
 ```
 

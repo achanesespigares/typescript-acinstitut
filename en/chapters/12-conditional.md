@@ -150,8 +150,8 @@ Now it gives `(string | number)[]`. It looks strange, but when you come across b
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"cpp","ruta":"/capitulos/conceptos","texto":"Another way of asking a type questions."},
-{"libro":"haskell","ruta":"/capitulos/map-filter","texto":"Filtering a list: the same thing, with values."}
+{"libro":"cpp","ruta":"/en/chapters/concepts","texto":"Another way of asking a type questions."},
+{"libro":"haskell","ruta":"/en/chapters/map-filter","texto":"Filtering a list: the same thing, with values."}
 ]}
 ```
 

@@ -159,9 +159,9 @@ If the order matters, **write it down**: put in an `await`. If your program only
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/planificador","texto":"Go's scheduler, which does spread the work across several cores."},
-{"libro":"go","ruta":"/capitulos/carreras","texto":"What can go wrong when several are working at once."},
-{"libro":"c","ruta":"/capitulos/listas","texto":"A queue on the inside, with pointers."}
+{"libro":"go","ruta":"/en/chapters/scheduler","texto":"Go's scheduler, which does spread the work across several cores."},
+{"libro":"go","ruta":"/en/chapters/races","texto":"What can go wrong when several are working at once."},
+{"libro":"c","ruta":"/en/chapters/linked-lists","texto":"A queue on the inside, with pointers."}
 ]}
 ```
 

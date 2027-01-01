@@ -171,8 +171,8 @@ If you understand event → state → draw, you already know what they're about.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"haskell","ruta":"/capitulos/io","texto":"Keeping what calculates apart from what touches the world."},
-{"libro":"go","ruta":"/capitulos/chat","texto":"The other side: a server that handles many people at once."}
+{"libro":"haskell","ruta":"/en/chapters/io","texto":"Keeping what calculates apart from what touches the world."},
+{"libro":"go","ruta":"/en/chapters/chat","texto":"The other side: a server that handles many people at once."}
 ]}
 ```
 

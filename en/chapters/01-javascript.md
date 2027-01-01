@@ -144,7 +144,7 @@ With an editor like VS Code you don't even need that: it underlines as you type,
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/how-python-works","texto":"How Python runs your program, with nobody reading it first."},
-{"libro":"rust","ruta":"/capitulos/compilar","texto":"A compiler that is stricter still."}
+{"libro":"rust","ruta":"/en/chapters/compiling","texto":"A compiler that is stricter still."}
 ]}
 ```
 

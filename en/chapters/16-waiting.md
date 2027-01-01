@@ -201,8 +201,8 @@ There are tools for this that read your code looking for slips. In ESLint, the r
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/goroutines","texto":"Another way of doing several things at once."},
-{"libro":"mojo","ruta":"/capitulos/hilos","texto":"Here you wait. There you work at the same time, on several cores."}
+{"libro":"go","ruta":"/en/chapters/goroutines","texto":"Another way of doing several things at once."},
+{"libro":"mojo","ruta":"/en/chapters/threads","texto":"Here you wait. There you work at the same time, on several cores."}
 ]}
 ```
 

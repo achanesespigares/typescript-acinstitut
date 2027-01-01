@@ -172,9 +172,9 @@ It says it expected a number in `units` and got a string. And `z.infer` has no s
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"sql","ruta":"/capitulos/restricciones","texto":"The boundary of a database: what the table won't let in."},
+{"libro":"sql","ruta":"/en/chapters/constraints","texto":"The boundary of a database: what the table won't let in."},
 {"libro":"python","ruta":"/en/chapters/files","texto":"Reading a file, where there can be anything."},
-{"libro":"haskell","ruta":"/capitulos/io","texto":"A language whose types keep the inside and the outside apart."}
+{"libro":"haskell","ruta":"/en/chapters/io","texto":"A language whose types keep the inside and the outside apart."}
 ]}
 ```
 
